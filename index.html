@@ -63,16 +63,47 @@ button {
 }
 
 .menu-screen {
+    position: relative;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 30px 20px;
+    overflow: hidden;
     background:
         radial-gradient(circle at 15% 15%, rgba(120, 82, 55, 0.35), transparent 32%),
         radial-gradient(circle at 85% 80%, rgba(100, 68, 45, 0.28), transparent 35%),
         linear-gradient(145deg, #17120f, #241a15 50%, #130f0d);
+}
+
+.menu-flowers-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(255,255,255,0.96), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(224,191,48,0.68), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(255,255,255,0.92), transparent 70%),
+        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(218,178,36,0.63), transparent 70%),
+        linear-gradient(145deg, #fffdf2, #ddc94e 50%, #fffef8);
+}
+
+.menu-flowers-glow.glow-animate {
+    transition: opacity 3s ease;
+}
+
+.menu-flowers-glow.glow-visible {
+    opacity: 1;
+}
+
+.menu-title,
+.menu-subtitle,
+.sections {
+    position: relative;
+    z-index: 1;
 }
 
 .menu-screen.menu-enter {
@@ -96,6 +127,7 @@ button {
     letter-spacing: 1px;
     text-align: center;
     margin-bottom: 8px;
+    transition: color 3s ease, text-shadow 3s ease;
 }
 
 .menu-subtitle {
@@ -103,6 +135,7 @@ button {
     color: #cbbdb2;
     margin-bottom: 35px;
     text-align: center;
+    transition: color 3s ease;
 }
 
 .sections {
@@ -131,12 +164,14 @@ button {
     display: block;
     font-size: 1.25rem;
     margin-bottom: 7px;
+    transition: color 3s ease;
 }
 
 .section-date {
     display: block;
     font-size: 0.85rem;
     color: #b9aaa0;
+    transition: color 3s ease;
 }
 
 .music-indicator {
@@ -156,6 +191,38 @@ button {
     margin-top: 6px;
     font-size: 0.72rem;
     color: #a9998d;
+    transition: color 3s ease;
+}
+
+.menu-flowers-glow.glow-visible ~ .menu-title {
+    color: #4a3510;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.45), 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.menu-flowers-glow.glow-visible ~ .menu-subtitle {
+    color: #5c4415;
+}
+
+.menu-flowers-glow.glow-visible ~ .sections .section-name,
+.menu-flowers-glow.glow-visible ~ .sections .section-date {
+    color: #4a3510;
+}
+
+.menu-flowers-glow.glow-visible ~ .sections .countdown {
+    color: #6b5220;
+}
+
+.menu-flowers-glow.glow-visible ~ .sections .section-button {
+    background: rgba(255,255,255,0.4);
+    border-color: rgba(90,63,14,0.28);
+}
+
+.menu-flowers-glow.glow-visible ~ .sections .section-button:hover {
+    background: rgba(255,255,255,0.55);
+}
+
+.menu-flowers-glow.glow-animate ~ .sections .section-button {
+    transition: transform 0.35s var(--ease-spring), background 3s ease, border-color 3s ease;
 }
 
 .content-screen {
@@ -746,6 +813,19 @@ button {
     .content-screen::after {
         animation: none;
     }
+
+    .menu-flowers-glow.glow-animate {
+        transition: none;
+    }
+
+    .menu-title,
+    .menu-subtitle,
+    .section-name,
+    .section-date,
+    .countdown,
+    .menu-flowers-glow.glow-animate ~ .sections .section-button {
+        transition: none;
+    }
 }
 
 .magic-unlock {
@@ -950,6 +1030,7 @@ button {
 <body>
 
 <div id="menuScreen" class="screen menu-screen">
+    <div class="menu-flowers-glow" aria-hidden="true"></div>
     <h1 class="menu-title">Ti Voglio Bene</h1>
     <p class="menu-subtitle">Selecciona un apartado</p>
 
@@ -1190,6 +1271,7 @@ button {
     const flowersButton = document.getElementById("flowersButton");
     const countdownEl = document.getElementById("countdown");
     const codeInput = document.getElementById("codeInput");
+    const menuFlowersGlow = document.querySelector(".menu-flowers-glow");
     const codeError = document.getElementById("codeError");
 
     const music = {
@@ -1547,9 +1629,35 @@ button {
     }
 
     
+    function applyMenuFlowersGlow(now) {
+
+        if (!menuFlowersGlow) return;
+
+        const inCodeWindow =
+            now >= YELLOW_FLOWERS_TIMESTAMP && now < yellowFlowersDayEnd;
+
+        if (inCodeWindow) {
+
+            if (!menuFlowersGlow.classList.contains("glow-visible")) {
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        menuFlowersGlow.classList.add("glow-animate", "glow-visible");
+                    });
+                });
+            }
+
+        } else {
+
+            menuFlowersGlow.classList.remove("glow-animate", "glow-visible");
+        }
+    }
+
     function updateFlowersStatus() {
 
         const now = Date.now();
+
+        applyMenuFlowersGlow(now);
 
         if (now < YELLOW_FLOWERS_TIMESTAMP) {
 
