@@ -6,6 +6,11 @@
 <title>Ti Voglio Bene</title>
 
 <style>
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+
 :root {
     --bg-dark: #17120f;
     --panel-border: rgba(255,255,255,0.18);
@@ -62,48 +67,21 @@ button {
     transform: scale(0.94);
 }
 
+/* ==========================================================
+   MENÚ PRINCIPAL
+   ========================================================== */
+
 .menu-screen {
-    position: relative;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 30px 20px;
-    overflow: hidden;
     background:
         radial-gradient(circle at 15% 15%, rgba(120, 82, 55, 0.35), transparent 32%),
         radial-gradient(circle at 85% 80%, rgba(100, 68, 45, 0.28), transparent 35%),
         linear-gradient(145deg, #17120f, #241a15 50%, #130f0d);
-}
-
-.menu-flowers-glow {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    opacity: 0;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(255,255,255,0.96), transparent 70%),
-        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(224,191,48,0.68), transparent 70%),
-        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(255,255,255,0.92), transparent 70%),
-        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(218,178,36,0.63), transparent 70%),
-        linear-gradient(145deg, #fffdf2, #ddc94e 50%, #fffef8);
-}
-
-.menu-flowers-glow.glow-animate {
-    transition: opacity 3s ease;
-}
-
-.menu-flowers-glow.glow-visible {
-    opacity: 1;
-}
-
-.menu-title,
-.menu-subtitle,
-.sections {
-    position: relative;
-    z-index: 1;
 }
 
 .menu-screen.menu-enter {
@@ -127,7 +105,6 @@ button {
     letter-spacing: 1px;
     text-align: center;
     margin-bottom: 8px;
-    transition: color 3s ease, text-shadow 3s ease;
 }
 
 .menu-subtitle {
@@ -135,7 +112,6 @@ button {
     color: #cbbdb2;
     margin-bottom: 35px;
     text-align: center;
-    transition: color 3s ease;
 }
 
 .sections {
@@ -164,14 +140,12 @@ button {
     display: block;
     font-size: 1.25rem;
     margin-bottom: 7px;
-    transition: color 3s ease;
 }
 
 .section-date {
     display: block;
     font-size: 0.85rem;
     color: #b9aaa0;
-    transition: color 3s ease;
 }
 
 .music-indicator {
@@ -182,48 +156,9 @@ button {
     font-size: 1.25rem;
 }
 
-.locked {
-    opacity: 0.65;
-}
-
-.countdown {
-    display: block;
-    margin-top: 6px;
-    font-size: 0.72rem;
-    color: #a9998d;
-    transition: color 3s ease;
-}
-
-.menu-flowers-glow.glow-visible ~ .menu-title {
-    color: #4a3510;
-    text-shadow: 0 2px 10px rgba(255,255,255,0.45), 0 1px 2px rgba(0,0,0,0.15);
-}
-
-.menu-flowers-glow.glow-visible ~ .menu-subtitle {
-    color: #5c4415;
-}
-
-.menu-flowers-glow.glow-visible ~ .sections .section-name,
-.menu-flowers-glow.glow-visible ~ .sections .section-date {
-    color: #4a3510;
-}
-
-.menu-flowers-glow.glow-visible ~ .sections .countdown {
-    color: #6b5220;
-}
-
-.menu-flowers-glow.glow-visible ~ .sections .section-button {
-    background: rgba(255,255,255,0.4);
-    border-color: rgba(90,63,14,0.28);
-}
-
-.menu-flowers-glow.glow-visible ~ .sections .section-button:hover {
-    background: rgba(255,255,255,0.55);
-}
-
-.menu-flowers-glow.glow-animate ~ .sections .section-button {
-    transition: transform 0.35s var(--ease-spring), background 3s ease, border-color 3s ease;
-}
+/* ==========================================================
+   APARTADOS: ESTRUCTURA COMPARTIDA
+   ========================================================== */
 
 .content-screen {
     position: relative;
@@ -295,40 +230,6 @@ button {
     animation-delay: -5s;
 }
 
-.first-message {
-    background:
-        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(255,255,255,0.94), transparent 70%),
-        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(112,77,52,0.86), transparent 70%),
-        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(255,255,255,0.88), transparent 70%),
-        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(104,70,47,0.8), transparent 70%),
-        linear-gradient(145deg, #e8ded5, #75533d 50%, #eee6df);
-}
-
-.first-message::before {
-    background: rgba(255,255,255,0.42);
-}
-
-.first-message::after {
-    background: rgba(91,61,41,0.3);
-}
-
-.flowers-message {
-    background:
-        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(255,255,255,0.96), transparent 70%),
-        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(224,191,48,0.68), transparent 70%),
-        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(255,255,255,0.92), transparent 70%),
-        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(218,178,36,0.63), transparent 70%),
-        linear-gradient(145deg, #fffdf2, #ddc94e 50%, #fffef8);
-}
-
-.flowers-message::before {
-    background: rgba(255,255,255,0.48);
-}
-
-.flowers-message::after {
-    background: rgba(211,174,36,0.3);
-}
-
 @keyframes cloudMove {
     from {
         transform: translate3d(0, 0, 0) scale(1);
@@ -368,10 +269,6 @@ button {
     animation: symbolAppear 1s var(--ease-out) 0.08s both;
 }
 
-.flowers-message .symbol {
-    font-size: 3.5rem;
-}
-
 @keyframes symbolAppear {
     from {
         opacity: 0;
@@ -391,11 +288,6 @@ button {
     text-shadow: 0 2px 12px rgba(0,0,0,0.35);
     margin-bottom: 30px;
     animation: titleAppear 1s var(--ease-out) 0.12s both;
-}
-
-.flowers-message .content-title {
-    color: #6c5511;
-    text-shadow: 0 2px 10px rgba(255,255,255,0.55);
 }
 
 @keyframes titleAppear {
@@ -427,13 +319,6 @@ button {
     animation: boxAppear 1.05s var(--ease-out) 0.18s both;
 }
 
-.flowers-message .text-box {
-    border-color: rgba(112,91,20,0.2);
-    background: rgba(255,255,255,0.34);
-    color: #4f4118;
-    text-shadow: 0 1px 7px rgba(255,255,255,0.7);
-}
-
 @keyframes boxAppear {
     from {
         opacity: 0;
@@ -451,35 +336,6 @@ button {
 
 .text-box p:last-child {
     margin-bottom: 0;
-}
-
-.translation {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transform: translateY(-5px);
-    transition:
-        grid-template-rows 0.65s var(--ease-spring),
-        opacity 0.5s ease,
-        transform 0.65s var(--ease-spring),
-        margin 0.65s var(--ease-spring);
-    overflow: hidden;
-    margin: 0;
-    font-size: 0.86rem;
-    line-height: 1.55;
-    font-style: italic;
-}
-
-.translation.visible {
-    grid-template-rows: 1fr;
-    opacity: 0.85;
-    transform: translateY(0);
-    margin-top: -8px;
-    margin-bottom: 15px;
-}
-
-.translation-content {
-    min-height: 0;
 }
 
 .controls {
@@ -514,9 +370,98 @@ button {
     font-size: 0.9rem;
 }
 
+/* ==========================================================
+   APARTADO: PRIMER MENSAJE
+   ========================================================== */
+
+.first-message {
+    background:
+        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(255,255,255,0.94), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(112,77,52,0.86), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(255,255,255,0.88), transparent 70%),
+        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(104,70,47,0.8), transparent 70%),
+        linear-gradient(145deg, #e8ded5, #75533d 50%, #eee6df);
+}
+
+.first-message::before {
+    background: rgba(255,255,255,0.42);
+}
+
+.first-message::after {
+    background: rgba(91,61,41,0.3);
+}
+
+.translation {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-5px);
+    transition:
+        grid-template-rows 0.65s var(--ease-spring),
+        opacity 0.5s ease,
+        transform 0.65s var(--ease-spring),
+        margin 0.65s var(--ease-spring);
+    overflow: hidden;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    font-style: italic;
+}
+
+.translation.visible {
+    grid-template-rows: 1fr;
+    opacity: 0.85;
+    transform: translateY(0);
+    margin-top: -8px;
+    margin-bottom: 15px;
+}
+
+.translation-content {
+    min-height: 0;
+}
+
+/* ==========================================================
+   APARTADO: FLORES AMARILLAS
+   ========================================================== */
+
+.flowers-message {
+    background:
+        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(255,255,255,0.96), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(224,191,48,0.68), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(255,255,255,0.92), transparent 70%),
+        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(218,178,36,0.63), transparent 70%),
+        linear-gradient(145deg, #fffdf2, #ddc94e 50%, #fffef8);
+}
+
+.flowers-message::before {
+    background: rgba(255,255,255,0.48);
+}
+
+.flowers-message::after {
+    background: rgba(211,174,36,0.3);
+}
+
+.flowers-message .symbol {
+    font-size: 3.5rem;
+}
+
+.flowers-message .content-title {
+    color: #6c5511;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.55);
+}
+
+.flowers-message .text-box {
+    border-color: rgba(112,91,20,0.2);
+    background: rgba(255,255,255,0.34);
+    color: #4f4118;
+    text-shadow: 0 1px 7px rgba(255,255,255,0.7);
+}
+
 .flowers-message .control-button {
     background: rgba(95,76,16,0.72);
 }
+
+/* ----- Flores Amarillas: playlist ----- */
 
 .playlist-section {
     width: 100%;
@@ -635,198 +580,7 @@ button {
     }
 }
 
-@media (hover: none) and (pointer: coarse) {
-    .playlist-card {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(255,255,255,0.68);
-    }
-}
-
-.code-screen {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 25px;
-    text-align: center;
-    background:
-        radial-gradient(circle at 20% 20%, rgba(225,193,45,0.25), transparent 35%),
-        radial-gradient(circle at 80% 80%, rgba(255,255,255,0.12), transparent 35%),
-        linear-gradient(145deg, #252014, #4b401d);
-    animation: contentEnter 0.9s var(--ease-out) both;
-}
-
-.code-symbol {
-    font-size: 4rem;
-    margin-bottom: 20px;
-}
-
-.code-title {
-    font-size: 2rem;
-    font-weight: normal;
-    margin-bottom: 10px;
-}
-
-.code-description {
-    color: #d7d0bc;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    max-width: 350px;
-    margin-bottom: 25px;
-}
-
-.code-input {
-    width: 190px;
-    padding: 14px 15px;
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 12px;
-    outline: none;
-    background: rgba(255,255,255,0.1);
-    color: white;
-    text-align: center;
-    font-size: 1.2rem;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-}
-
-.code-input::placeholder {
-    color: #bdb6a5;
-    letter-spacing: 1px;
-    text-transform: none;
-}
-
-.code-error {
-    min-height: 22px;
-    margin-top: 10px;
-    color: #e8aaa0;
-    font-size: 0.85rem;
-}
-
-.code-button {
-    margin-top: 12px;
-    border: none;
-    border-radius: 25px;
-    padding: 11px 25px;
-    background: #d8bd38;
-    color: #28230f;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: transform 0.3s ease;
-}
-
-.code-button:active {
-    transform: scale(0.95);
-}
-
-@media (max-width: 480px) {
-    .content-inner {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
-
-    .text-box {
-        padding: 24px 19px;
-        font-size: 1rem;
-        border-radius: 21px;
-    }
-
-    .menu-title {
-        margin-bottom: 6px;
-    }
-
-    .menu-subtitle {
-        margin-bottom: 28px;
-    }
-}
-
-@media (hover: none) and (pointer: coarse) {
-    .glass,
-    .control-button {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(35, 25, 20, 0.86);
-    }
-
-    .flowers-message .control-button {
-        background: rgba(70, 56, 12, 0.9);
-    }
-
-    .text-box {
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        background: rgba(35, 25, 20, 0.55);
-    }
-
-    .flowers-message .text-box {
-        background: rgba(255, 255, 255, 0.62);
-    }
-
-    .content-screen::before,
-    .content-screen::after {
-        animation: none;
-        filter: blur(28px);
-    }
-
-    .content-screen.section-opening {
-        animation: contentEnterLite 0.5s ease-out both;
-    }
-
-    .content-screen.section-closing {
-        animation: contentExitLite 0.35s ease-in both;
-    }
-
-    .translation {
-        transition:
-            grid-template-rows 0.4s var(--ease-spring),
-            opacity 0.3s ease,
-            transform 0.4s var(--ease-spring),
-            margin 0.4s var(--ease-spring);
-    }
-}
-
-@keyframes contentEnterLite {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes contentExitLite {
-    from {
-        opacity: 1;
-        transform: translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .content-screen::before,
-    .content-screen::after {
-        animation: none;
-    }
-
-    .menu-flowers-glow.glow-animate {
-        transition: none;
-    }
-
-    .menu-title,
-    .menu-subtitle,
-    .section-name,
-    .section-date,
-    .countdown,
-    .menu-flowers-glow.glow-animate ~ .sections .section-button {
-        transition: none;
-    }
-}
+/* ----- Flores Amarillas: animación Alohomora ----- */
 
 .magic-unlock {
     position: fixed;
@@ -995,7 +749,110 @@ button {
     100% { opacity: 0.35; transform: scale(1.12); }
 }
 
+/* ==========================================================
+   CELULAR Y MOVIMIENTO REDUCIDO (aplica a todo)
+   ========================================================== */
+
+@media (max-width: 480px) {
+    .content-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .text-box {
+        padding: 24px 19px;
+        font-size: 1rem;
+        border-radius: 21px;
+    }
+
+    .menu-title {
+        margin-bottom: 6px;
+    }
+
+    .menu-subtitle {
+        margin-bottom: 28px;
+    }
+}
+
+@media (hover: none) and (pointer: coarse) {
+    .glass,
+    .control-button {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(35, 25, 20, 0.86);
+    }
+
+    .flowers-message .control-button {
+        background: rgba(70, 56, 12, 0.9);
+    }
+
+    .text-box {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(35, 25, 20, 0.55);
+    }
+
+    .flowers-message .text-box {
+        background: rgba(255, 255, 255, 0.62);
+    }
+
+    .playlist-card {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(255, 255, 255, 0.68);
+    }
+
+    .content-screen::before,
+    .content-screen::after {
+        animation: none;
+        filter: blur(28px);
+    }
+
+    .content-screen.section-opening {
+        animation: contentEnterLite 0.5s ease-out both;
+    }
+
+    .content-screen.section-closing {
+        animation: contentExitLite 0.35s ease-in both;
+    }
+
+    .translation {
+        transition:
+            grid-template-rows 0.4s var(--ease-spring),
+            opacity 0.3s ease,
+            transform 0.4s var(--ease-spring),
+            margin 0.4s var(--ease-spring);
+    }
+}
+
+@keyframes contentEnterLite {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contentExitLite {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
+    .content-screen::before,
+    .content-screen::after {
+        animation: none;
+    }
+
     .magic-unlock,
     .magic-unlock .magic-title,
     .magic-unlock .magic-flash,
@@ -1029,30 +886,21 @@ button {
 
 <body>
 
+<!-- ==========================================================
+     MENÚ PRINCIPAL (los botones se generan desde la lista SECTIONS del script)
+     ========================================================== -->
+
 <div id="menuScreen" class="screen menu-screen">
-    <div class="menu-flowers-glow" aria-hidden="true"></div>
     <h1 class="menu-title">Ti Voglio Bene</h1>
     <p class="menu-subtitle">Selecciona un apartado</p>
-
-    <div class="sections">
-
-        <button class="section-button glass" data-open="firstMessage">
-            <span class="section-name">♡ Primer Mensaje</span>
-            <span class="section-date">30/08/26</span>
-            <span class="music-indicator">🎵</span>
-        </button>
-
-        <button id="flowersButton" class="section-button glass locked" data-open="flowers">
-            <span class="section-name">🌻 Flores Amarillas</span>
-            <span class="section-date">21/09/26</span>
-            <span id="countdown" class="countdown">Disponible próximamente</span>
-            <span class="music-indicator">🎵</span>
-        </button>
-
-    </div>
+    <div id="sectionsList" class="sections"></div>
 </div>
 
-<div id="firstMessageScreen" class="screen content-screen first-message hidden" data-music="first">
+<!-- ==========================================================
+     APARTADO: PRIMER MENSAJE
+     ========================================================== -->
+
+<div id="screen-primer-mensaje" class="screen content-screen first-message hidden">
 
     <button class="back-button glass" data-back>← Volver</button>
 
@@ -1131,37 +979,11 @@ button {
 
 </div>
 
-<div id="flowersCodeScreen" class="screen code-screen hidden">
+<!-- ==========================================================
+     APARTADO: FLORES AMARILLAS
+     ========================================================== -->
 
-    <div class="code-symbol">🌻</div>
-
-    <h1 class="code-title">Flores Amarillas</h1>
-
-    <p class="code-description">
-        Este apartado tiene una pequeña sorpresa.<br>
-        Introduce el código para continuar.
-    </p>
-
-    <input
-        id="codeInput"
-        class="code-input"
-        type="text"
-        inputmode="text"
-        maxlength="6"
-        placeholder="Código"
-        autocapitalize="characters"
-        autocomplete="off"
-        autocorrect="off"
-        spellcheck="false"
-    >
-
-    <div id="codeError" class="code-error"></div>
-
-    <button class="code-button" data-check-code>Continuar</button>
-
-</div>
-
-<div id="flowersScreen" class="screen content-screen flowers-message hidden" data-music="flowers">
+<div id="screen-flores-amarillas" class="screen content-screen flowers-message hidden">
 
     <button class="back-button glass" data-back>← Volver</button>
 
@@ -1189,31 +1011,31 @@ button {
 
         </div>
 
-            <div class="playlist-section">
-                <div class="playlist-intro">Y hay algo más...</div>
+        <div class="playlist-section">
+            <div class="playlist-intro">Y hay algo más...</div>
 
-                <a
-                    class="playlist-card"
-                    href="https://music.youtube.com/playlist?list=PLBez3nbfv0-U&si=jmjZbbVk9aeS0TN4"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Abrir playlist de YouTube Music"
-                >
-                    <div class="playlist-icon">▶</div>
+            <a
+                class="playlist-card"
+                href="https://music.youtube.com/playlist?list=PLBez3nbfv0-U&si=jmjZbbVk9aeS0TN4"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir playlist de YouTube Music"
+            >
+                <div class="playlist-icon">▶</div>
 
-                    <div class="playlist-info">
-                        <div class="playlist-platform">YouTube Music</div>
-                        <div class="playlist-title">Una playlist para vos 🌻</div>
-                        <div class="playlist-description">
-                            Esta playlist contiene un acertijo en su descripción
-                        </div>
+                <div class="playlist-info">
+                    <div class="playlist-platform">YouTube Music</div>
+                    <div class="playlist-title">Una playlist para vos 🌻</div>
+                    <div class="playlist-description">
+                        Esta playlist contiene un acertijo en su descripción
                     </div>
+                </div>
 
-                    <div class="playlist-arrow">›</div>
-                </a>
+                <div class="playlist-arrow">›</div>
+            </a>
 
-                <div class="playlist-hint">Tocá para descubrirla</div>
-            </div>
+            <div class="playlist-hint">Tocá para descubrirla</div>
+        </div>
 
     </div>
 
@@ -1223,9 +1045,7 @@ button {
 
 </div>
 
-<audio id="firstMusic" preload="none" src="./musica/OjitosLindos.mp3"></audio>
-<audio id="flowersMusic" preload="none" src="./musica/FloresAmarillas.mp3"></audio>
-
+<!-- Flores Amarillas: capa de la animación Alohomora -->
 <div id="magicUnlock" class="magic-unlock" aria-hidden="true">
     <div class="magic-flash"></div>
     <div class="magic-sparks"></div>
@@ -1239,55 +1059,69 @@ button {
 (() => {
     "use strict";
 
-    
-    const YELLOW_FLOWERS_TIMESTAMP = 1789959600 * 1000;
+    /* ==========================================================
+       LISTA DE APARTADOS
+       Para sumar uno nuevo: agregá una línea acá y un bloque de HTML
+       con id "screen-" + id (copiá uno de los existentes).
+       Opcional: onEnter = función especial que corre al entrar.
+       ========================================================== */
 
-    
-    const yellowFlowersDate = new Date(YELLOW_FLOWERS_TIMESTAMP);
+    const SECTIONS = [
+        {
+            id: "primer-mensaje",
+            name: "♡ Primer Mensaje",
+            date: "30/08/26",
+            music: "./musica/OjitosLindos.mp3"
+        },
+        {
+            id: "flores-amarillas",
+            name: "🌻 Flores Amarillas",
+            date: "21/09/26",
+            music: "./musica/FloresAmarillas.mp3",
+            onEnter: playAlohomora
+        }
+    ];
 
-    const yellowFlowersDayEnd = new Date(
-        yellowFlowersDate.getFullYear(),
-        yellowFlowersDate.getMonth(),
-        yellowFlowersDate.getDate() + 1,
-        0,
-        0,
-        0,
-        0
-    ).getTime();
-
-    const FLOWERS_CODE = "7J2326";
+    /* ==========================================================
+       NAVEGACIÓN ENTRE PANTALLAS
+       ========================================================== */
 
     const CLOSE_ANIM_MS = 680;
 
-    const screens = {
-        menu: document.getElementById("menuScreen"),
-        firstMessage: document.getElementById("firstMessageScreen"),
-        flowersCode: document.getElementById("flowersCodeScreen"),
-        flowers: document.getElementById("flowersScreen")
-    };
+    const menuScreen = document.getElementById("menuScreen");
+    const sectionsList = document.getElementById("sectionsList");
 
-    const allScreens = Object.values(screens);
+    const screens = {};
+    const music = {};
 
-    const flowersButton = document.getElementById("flowersButton");
-    const countdownEl = document.getElementById("countdown");
-    const codeInput = document.getElementById("codeInput");
-    const menuFlowersGlow = document.querySelector(".menu-flowers-glow");
-    const codeError = document.getElementById("codeError");
+    SECTIONS.forEach(section => {
+        screens[section.id] = document.getElementById("screen-" + section.id);
 
-    const music = {
-        first: document.getElementById("firstMusic"),
-        flowers: document.getElementById("flowersMusic")
-    };
+        const audio = new Audio(section.music);
+        audio.preload = "none";
+        music[section.id] = audio;
+    });
 
-    let currentScreen = screens.menu;
+    const allScreens = [menuScreen, ...Object.values(screens)];
+
+    let currentScreen = menuScreen;
+    let currentId = null;
     let isTransitioning = false;
-    let statusInterval = null;
+
+    function buildMenu() {
+        sectionsList.innerHTML = SECTIONS.map(section => `
+            <button class="section-button glass" data-open="${section.id}">
+                <span class="section-name">${section.name}</span>
+                <span class="section-date">${section.date}</span>
+                <span class="music-indicator">🎵</span>
+            </button>
+        `).join("");
+    }
 
     function showOnly(screen) {
         allScreens.forEach(s => s.classList.add("hidden"));
 
         screen.classList.remove("hidden");
-
         screen.classList.remove("section-opening");
 
         void screen.offsetWidth;
@@ -1297,23 +1131,25 @@ button {
         currentScreen = screen;
     }
 
-    function openScreen(key) {
+    function openSection(id) {
         if (isTransitioning) return;
 
-        if (key === "flowers") {
-            openFlowers();
-            return;
-        }
+        const section = SECTIONS.find(s => s.id === id);
+
+        if (!section) return;
 
         stopAllMusic();
 
-        showOnly(screens[key]);
+        showOnly(screens[id]);
+        currentId = id;
 
-        playMusicFor(screens[key]);
+        playMusic(id);
+
+        if (section.onEnter) section.onEnter();
     }
 
     function goToMenu() {
-        if (isTransitioning || currentScreen === screens.menu) return;
+        if (isTransitioning || currentScreen === menuScreen) return;
 
         isTransitioning = true;
 
@@ -1329,63 +1165,156 @@ button {
             leaving.classList.add("hidden");
             leaving.classList.remove("section-closing");
 
-            screens.menu.classList.remove("hidden", "menu-enter");
+            menuScreen.classList.remove("hidden", "menu-enter");
 
-            void screens.menu.offsetWidth;
+            void menuScreen.offsetWidth;
 
-            screens.menu.classList.add("menu-enter");
+            menuScreen.classList.add("menu-enter");
 
-            currentScreen = screens.menu;
-
+            currentScreen = menuScreen;
+            currentId = null;
             isTransitioning = false;
-
-            updateFlowersStatus();
 
         }, CLOSE_ANIM_MS);
     }
 
-    
-    function openFlowers() {
+    /* ==========================================================
+       MÚSICA (con fade in / fade out)
+       ========================================================== */
 
-        const now = Date.now();
+    const MUSIC_FADE_MS = 2500;
+    const MUSIC_FADE_STEPS = 30;
+    const MUSIC_FADE_OUT_MS = 900;
+    const MUSIC_FADE_OUT_STEPS = 20;
+    const MUSIC_TARGET_VOLUME = 1;
 
-        if (now < YELLOW_FLOWERS_TIMESTAMP) {
-            return;
+    function fadeAudioVolume(audio, targetVolume, durationMs, steps, onComplete) {
+
+        if (audio._fadeInterval) {
+            clearInterval(audio._fadeInterval);
+            audio._fadeInterval = null;
         }
 
-        if (now >= yellowFlowersDayEnd) {
-            showFlowers();
-            return;
-        }
+        const startVolume = audio.volume;
+        let step = 0;
 
-        codeInput.value = "";
-        codeError.textContent = "";
+        audio._fadeInterval = setInterval(() => {
 
-        showOnly(screens.flowersCode);
+            step++;
 
-        setTimeout(() => {
-            codeInput.focus();
-        }, 450);
+            audio.volume = Math.min(
+                1,
+                Math.max(0, startVolume + (targetVolume - startVolume) * (step / steps))
+            );
+
+            if (step >= steps) {
+                clearInterval(audio._fadeInterval);
+                audio._fadeInterval = null;
+                if (onComplete) onComplete();
+            }
+
+        }, durationMs / steps);
     }
 
-    function checkCode() {
+    function fadeInAudio(audio) {
+        audio.volume = 0;
+        fadeAudioVolume(audio, MUSIC_TARGET_VOLUME, MUSIC_FADE_MS, MUSIC_FADE_STEPS);
+    }
 
-        const value = codeInput.value.trim().toUpperCase();
+    function fadeOutAudio(audio) {
 
-        if (value === FLOWERS_CODE) {
+        if (audio.paused) return;
 
-            codeError.textContent = "";
+        fadeAudioVolume(audio, 0, MUSIC_FADE_OUT_MS, MUSIC_FADE_OUT_STEPS, () => {
+            audio.pause();
+            audio.currentTime = 0;
+            audio.volume = 0;
+        });
+    }
 
-            showFlowers();
+    function setMusicLabel(id, isPlaying) {
+
+        const btn = screens[id].querySelector("[data-toggle-music]");
+
+        if (btn) {
+            btn.textContent = isPlaying ? "🔊 Pausar" : "🎵 Música";
+        }
+    }
+
+    function playMusic(id) {
+
+        const audio = music[id];
+
+        audio.currentTime = 0;
+        audio.volume = 0;
+
+        audio.play()
+            .then(() => {
+                setMusicLabel(id, true);
+                fadeInAudio(audio);
+            })
+            .catch(() => {
+                setMusicLabel(id, false);
+            });
+    }
+
+    function toggleMusic(id) {
+
+        const audio = music[id];
+
+        if (audio.paused) {
+
+            audio.volume = 0;
+
+            audio.play()
+                .then(() => {
+                    setMusicLabel(id, true);
+                    fadeInAudio(audio);
+                })
+                .catch(() => {});
 
         } else {
 
-            codeError.textContent = "Código incorrecto.";
+            setMusicLabel(id, false);
 
-            codeInput.value = "";
-
+            fadeOutAudio(audio);
         }
     }
+
+    function stopAllMusic() {
+
+        SECTIONS.forEach(section => {
+            fadeOutAudio(music[section.id]);
+            setMusicLabel(section.id, false);
+        });
+    }
+
+    /* ==========================================================
+       APARTADO: PRIMER MENSAJE (botón de traducciones)
+       ========================================================== */
+
+    const TRANSLATION_STAGGER_MS = 70;
+
+    function toggleTranslations() {
+
+        const translations = currentScreen.querySelectorAll(".translation");
+
+        if (!translations.length) return;
+
+        const willShow = !translations[0].classList.contains("visible");
+
+        translations.forEach((translation, index) => {
+
+            setTimeout(() => {
+                translation.classList.toggle("visible", willShow);
+            }, index * TRANSLATION_STAGGER_MS);
+
+        });
+    }
+
+    /* ==========================================================
+       APARTADO: FLORES AMARILLAS (animación Alohomora al entrar)
+       ========================================================== */
 
     const DOORS_OPEN_DELAY_MS = 3700;
     const DOORS_OPEN_FALLBACK_MS = 1800;
@@ -1435,13 +1364,7 @@ button {
         });
     }
 
-    function showFlowers() {
-
-        stopAllMusic();
-
-        showOnly(screens.flowers);
-
-        playMusicFor(screens.flowers);
+    function playAlohomora() {
 
         const magicUnlock = document.getElementById("magicUnlock");
 
@@ -1476,341 +1399,39 @@ button {
         }, DOORS_OPEN_DELAY_MS + doorDurationMs);
     }
 
-    
-    const MUSIC_FADE_MS = 2500;
-    const MUSIC_FADE_STEPS = 30;
-    const MUSIC_FADE_OUT_MS = 900;
-    const MUSIC_FADE_OUT_STEPS = 20;
-    const MUSIC_TARGET_VOLUME = 1;
+    /* ==========================================================
+       EVENTOS E INICIO
+       ========================================================== */
 
-    function fadeAudioVolume(audio, targetVolume, durationMs, steps, onComplete) {
-
-        if (audio._fadeInterval) {
-            clearInterval(audio._fadeInterval);
-            audio._fadeInterval = null;
-        }
-
-        const startVolume = audio.volume;
-        let step = 0;
-
-        audio._fadeInterval = setInterval(() => {
-
-            step++;
-
-            audio.volume = Math.min(
-                1,
-                Math.max(0, startVolume + (targetVolume - startVolume) * (step / steps))
-            );
-
-            if (step >= steps) {
-                clearInterval(audio._fadeInterval);
-                audio._fadeInterval = null;
-                if (onComplete) onComplete();
-            }
-
-        }, durationMs / steps);
-    }
-
-    function fadeInAudio(audio) {
-        audio.volume = 0;
-        fadeAudioVolume(audio, MUSIC_TARGET_VOLUME, MUSIC_FADE_MS, MUSIC_FADE_STEPS);
-    }
-
-    function playMusicFor(screen) {
-
-        const key = screen.dataset.music;
-
-        if (!key) return;
-
-        const audio = music[key];
-
-        audio.currentTime = 0;
-        audio.volume = 0;
-
-        audio.play()
-            .then(() => {
-                setMusicButtonLabel(screen, true);
-                fadeInAudio(audio);
-            })
-            .catch(() => {
-                setMusicButtonLabel(screen, false);
-            });
-    }
-
-    function fadeOutAudio(audio, onComplete) {
-
-        if (audio.paused) {
-            if (onComplete) onComplete();
-            return;
-        }
-
-        fadeAudioVolume(audio, 0, MUSIC_FADE_OUT_MS, MUSIC_FADE_OUT_STEPS, () => {
-            audio.pause();
-            audio.currentTime = 0;
-            audio.volume = 0;
-            if (onComplete) onComplete();
-        });
-    }
-
-    function toggleMusic(screen) {
-
-        const key = screen.dataset.music;
-
-        if (!key) return;
-
-        const audio = music[key];
-
-        if (audio.paused) {
-
-            audio.volume = 0;
-
-            audio.play()
-                .then(() => {
-                    setMusicButtonLabel(screen, true);
-                    fadeInAudio(audio);
-                })
-                .catch(() => {});
-
-        } else {
-
-            setMusicButtonLabel(screen, false);
-
-            fadeOutAudio(audio);
-        }
-    }
-
-    function setMusicButtonLabel(screen, isPlaying) {
-
-        const btn =
-            screen.querySelector("[data-toggle-music]");
-
-        if (btn) {
-            btn.textContent =
-                isPlaying ? "🔊 Pausar" : "🎵 Música";
-        }
-    }
-
-    function stopAllMusic() {
-
-        Object.values(music).forEach(audio => {
-            fadeOutAudio(audio);
-        });
-
-        allScreens.forEach(screen => {
-            setMusicButtonLabel(screen, false);
-        });
-    }
-
-    
-    const TRANSLATION_STAGGER_MS = 70;
-
-    function toggleTranslations() {
-
-        const translations =
-            document.querySelectorAll(".translation");
-
-        if (!translations.length) return;
-
-        const willShow =
-            !translations[0].classList.contains("visible");
-
-        translations.forEach((translation, index) => {
-
-            setTimeout(() => {
-
-                translation.classList.toggle(
-                    "visible",
-                    willShow
-                );
-
-            }, index * TRANSLATION_STAGGER_MS);
-
-        });
-    }
-
-    
-    function applyMenuFlowersGlow(now) {
-
-        if (!menuFlowersGlow) return;
-
-        const inCodeWindow =
-            now >= YELLOW_FLOWERS_TIMESTAMP && now < yellowFlowersDayEnd;
-
-        if (inCodeWindow) {
-
-            if (!menuFlowersGlow.classList.contains("glow-visible")) {
-
-                requestAnimationFrame(() => {
-                    requestAnimationFrame(() => {
-                        menuFlowersGlow.classList.add("glow-animate", "glow-visible");
-                    });
-                });
-            }
-
-        } else {
-
-            menuFlowersGlow.classList.remove("glow-animate", "glow-visible");
-        }
-    }
-
-    function updateFlowersStatus() {
-
-        const now = Date.now();
-
-        applyMenuFlowersGlow(now);
-
-        if (now < YELLOW_FLOWERS_TIMESTAMP) {
-
-            flowersButton.classList.add("locked");
-
-            countdownEl.textContent =
-                getCountdownText(
-                    YELLOW_FLOWERS_TIMESTAMP - now
-                );
-
-            if (!statusInterval) {
-
-                statusInterval =
-                    setInterval(
-                        updateFlowersStatus,
-                        1000
-                    );
-
-            }
-
-            return;
-        }
-
-        
-        flowersButton.classList.remove("locked");
-
-        
-        if (now < yellowFlowersDayEnd) {
-
-            countdownEl.textContent =
-                "🔐 Requiere código";
-
-        } else {
-
-            
-            countdownEl.textContent = "";
-
-        }
-
-        if (statusInterval) {
-
-            clearInterval(statusInterval);
-
-            statusInterval = null;
-
-        }
-    }
-
-    function getCountdownText(diff) {
-
-        const days =
-            Math.floor(diff / 86400000);
-
-        const hours =
-            Math.floor(
-                (diff % 86400000) / 3600000
-            );
-
-        const minutes =
-            Math.floor(
-                (diff % 3600000) / 60000
-            );
-
-        const seconds =
-            Math.floor(
-                (diff % 60000) / 1000
-            );
-
-        if (days > 0) {
-
-            return `Disponible en ${days}d ${hours}h ${minutes}m`;
-
-        }
-
-        if (hours > 0) {
-
-            return `Disponible en ${hours}h ${minutes}m ${seconds}s`;
-
-        }
-
-        if (minutes > 0) {
-
-            return `Disponible en ${minutes}m ${seconds}s`;
-
-        }
-
-        return `Disponible en ${seconds}s`;
-    }
-
-    
     document.addEventListener("click", event => {
 
-        const target =
-            event.target.closest(
-                "[data-open], [data-back], [data-toggle-music], [data-toggle-translation], [data-check-code]"
-            );
+        const target = event.target.closest(
+            "[data-open], [data-back], [data-toggle-music], [data-toggle-translation]"
+        );
 
         if (!target) return;
 
         if (target.dataset.open) {
 
-            openScreen(target.dataset.open);
+            openSection(target.dataset.open);
 
-        } else if (
-            target.hasAttribute("data-back")
-        ) {
+        } else if (target.hasAttribute("data-back")) {
 
             goToMenu();
 
-        } else if (
-            target.hasAttribute("data-toggle-music")
-        ) {
+        } else if (target.hasAttribute("data-toggle-music")) {
 
-            toggleMusic(currentScreen);
+            if (currentId) toggleMusic(currentId);
 
-        } else if (
-            target.hasAttribute("data-toggle-translation")
-        ) {
+        } else if (target.hasAttribute("data-toggle-translation")) {
 
             toggleTranslations();
 
-        } else if (
-            target.hasAttribute("data-check-code")
-        ) {
-
-            checkCode();
-
         }
 
     });
 
-    codeInput.addEventListener("input", () => {
-
-        const cursorPos = codeInput.selectionStart;
-        const upper = codeInput.value.toUpperCase();
-
-        if (upper !== codeInput.value) {
-            codeInput.value = upper;
-            codeInput.setSelectionRange(cursorPos, cursorPos);
-        }
-
-    });
-
-    codeInput.addEventListener("keydown", event => {
-
-        if (event.key === "Enter") {
-            checkCode();
-        }
-
-    });
-
-    
-    updateFlowersStatus();
+    buildMenu();
 
 })();
 </script>
