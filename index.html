@@ -980,6 +980,267 @@ button {
     background: rgba(255,255,255,0.16);
 }
 
+/* ----- Navidad: apertura del regalo ----- */
+
+.opening-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.opening-overlay.active {
+    display: block;
+    animation: magicFadeIn 0.45s ease-out both;
+}
+
+.xmas-gift {
+    --rib: clamp(44px, 12vw, 76px);
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+}
+
+.xmas-panel {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    will-change: transform;
+    background:
+        radial-gradient(circle, rgba(255,255,255,0.35) 0 2px, transparent 3px) 0 0 / 46px 46px,
+        radial-gradient(circle, rgba(255,235,170,0.3) 0 2px, transparent 3px) 23px 23px / 46px 46px,
+        linear-gradient(145deg, #a3151f, #c9252f 50%, #8a1019);
+    transition: transform 1.7s cubic-bezier(0.55, 0, 0.25, 1) 0.25s;
+}
+
+.xmas-panel.tl { top: 0; left: 0; }
+.xmas-panel.tr { top: 0; right: 0; }
+.xmas-panel.bl { bottom: 0; left: 0; }
+.xmas-panel.br { bottom: 0; right: 0; }
+
+.xmas-panel::before,
+.xmas-panel::after {
+    content: "";
+    position: absolute;
+    box-shadow: 0 0 12px rgba(0,0,0,0.25);
+}
+
+.xmas-panel::before {
+    top: 0;
+    bottom: 0;
+    width: calc(var(--rib) / 2);
+}
+
+.xmas-panel.tl::before,
+.xmas-panel.bl::before {
+    right: 0;
+    background: linear-gradient(90deg, #9c6f1d, #f4d884);
+}
+
+.xmas-panel.tr::before,
+.xmas-panel.br::before {
+    left: 0;
+    background: linear-gradient(90deg, #f4d884, #9c6f1d);
+}
+
+.xmas-panel::after {
+    left: 0;
+    right: 0;
+    height: calc(var(--rib) / 2);
+}
+
+.xmas-panel.tl::after,
+.xmas-panel.tr::after {
+    bottom: 0;
+    background: linear-gradient(180deg, #9c6f1d, #f4d884);
+}
+
+.xmas-panel.bl::after,
+.xmas-panel.br::after {
+    top: 0;
+    background: linear-gradient(180deg, #f4d884, #9c6f1d);
+}
+
+.xmas-opening.opening .xmas-panel.tl { transform: translate(-112%, -112%) rotate(-14deg); }
+.xmas-opening.opening .xmas-panel.tr { transform: translate(112%, -112%) rotate(14deg); }
+.xmas-opening.opening .xmas-panel.bl { transform: translate(-112%, 112%) rotate(10deg); }
+.xmas-opening.opening .xmas-panel.br { transform: translate(112%, 112%) rotate(-10deg); }
+
+.xmas-bow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 3;
+    width: 150px;
+    height: 112px;
+    margin: -56px 0 0 -75px;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
+    animation: xmasBowPulse 1.8s ease-in-out infinite;
+}
+
+.xmas-bow span {
+    position: absolute;
+    display: block;
+    background: linear-gradient(145deg, #f8e19a, #c99a2e 60%, #9c6f1d);
+}
+
+.xmas-bow .loop-l {
+    left: 2px;
+    top: 6px;
+    width: 74px;
+    height: 58px;
+    border-radius: 70% 30% 55% 45% / 60% 40% 60% 40%;
+    transform: rotate(-24deg);
+    box-shadow: inset 0 0 0 7px rgba(255,255,255,0.14);
+}
+
+.xmas-bow .loop-r {
+    right: 2px;
+    top: 6px;
+    width: 74px;
+    height: 58px;
+    border-radius: 30% 70% 45% 55% / 40% 60% 40% 60%;
+    transform: rotate(24deg);
+    box-shadow: inset 0 0 0 7px rgba(255,255,255,0.14);
+}
+
+.xmas-bow .tail-l {
+    left: 46px;
+    top: 54px;
+    width: 24px;
+    height: 54px;
+    transform: rotate(14deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+
+.xmas-bow .tail-r {
+    right: 46px;
+    top: 54px;
+    width: 24px;
+    height: 54px;
+    transform: rotate(-14deg);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+}
+
+.xmas-bow .knot {
+    left: 50%;
+    top: 28px;
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff1b8, #d4a53a 60%, #9c6f1d);
+}
+
+.xmas-opening.opening .xmas-bow {
+    animation: xmasBowAway 0.6s ease-in both;
+}
+
+.xmas-snow {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.xmas-opening.opening .xmas-snow {
+    opacity: 0;
+}
+
+.xmas-flake {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    font-size: var(--s);
+    color: #fff;
+    opacity: 0.85;
+    text-shadow: 0 0 6px rgba(255,255,255,0.7);
+    animation: xmasSnowFall var(--d) linear var(--delay) infinite;
+}
+
+.xmas-tag {
+    position: absolute;
+    left: 50%;
+    top: 24%;
+    z-index: 6;
+    max-width: 84vw;
+    padding: 14px 28px;
+    border-radius: 12px;
+    background: #fff4dc;
+    color: #7a1520;
+    font-size: clamp(1.05rem, 4.6vw, 1.5rem);
+    font-style: italic;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-3deg);
+}
+
+.xmas-tag::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 11px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b3283a;
+}
+
+.xmas-tag-main {
+    font-size: clamp(1.3rem, 6vw, 2rem);
+    font-weight: bold;
+    font-style: normal;
+}
+
+.xmas-opening.active .xmas-tag-pre {
+    animation: xmasTagPre 2s 0.45s ease-out both;
+}
+
+.xmas-opening.active .xmas-tag-main {
+    animation: xmasTagMain 1.2s 2.1s ease-out both;
+}
+
+.xmas-opening.opening .xmas-tag-main {
+    animation: xmasTagOut 0.45s ease-in both;
+}
+
+@keyframes xmasBowPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+}
+
+@keyframes xmasBowAway {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(1.9) translateY(-24px); opacity: 0; }
+}
+
+@keyframes xmasSnowFall {
+    from { transform: translate3d(0, -10vh, 0) rotate(0deg); }
+    to { transform: translate3d(var(--drift), 112vh, 0) rotate(360deg); }
+}
+
+@keyframes xmasTagPre {
+    0% { opacity: 0; transform: translate(-50%, -30%) rotate(-3deg) scale(0.9); }
+    15% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -60%) rotate(-3deg) scale(0.95); }
+}
+
+@keyframes xmasTagMain {
+    0% { opacity: 0; transform: translate(-50%, -50%) rotate(-3deg) scale(0.7); }
+    40% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1.08); }
+    100% { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+}
+
+@keyframes xmasTagOut {
+    from { opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+    to { opacity: 0; transform: translate(-50%, -70%) rotate(-3deg) scale(0.95); }
+}
+
 /* ==========================================================
    APARTADO: FELIZ 2027
    ========================================================== */
@@ -999,6 +1260,100 @@ button {
 
 .anio-message::after {
     background: rgba(160,150,255,0.2);
+}
+
+/* ----- Feliz 2027: apertura con cuenta regresiva y fuegos artificiales ----- */
+
+.newyear-opening {
+    background:
+        radial-gradient(circle at 50% 40%, rgba(60,70,160,0.35), transparent 55%),
+        linear-gradient(160deg, #04061a, #0d1238 55%, #060820);
+}
+
+.ny-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.ny-star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    height: var(--s);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 6px rgba(255,255,255,0.8);
+    opacity: 0.2;
+    animation: nyTwinkle var(--d) ease-in-out var(--delay) infinite alternate;
+}
+
+#fireworksCanvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+}
+
+.ny-count {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    z-index: 3;
+    transform: translate(-50%, -50%);
+    color: #f6d98a;
+    font-size: clamp(6rem, 34vw, 11rem);
+    line-height: 1;
+    text-shadow: 0 0 18px rgba(246,217,138,0.7), 0 0 50px rgba(232,185,47,0.5);
+    opacity: 0;
+}
+
+.ny-count.pop {
+    animation: nyCountPop 0.7s ease-out both;
+}
+
+.ny-title {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    z-index: 4;
+    width: 100%;
+    padding: 0 18px;
+    transform: translate(-50%, -50%);
+    color: #fff3c4;
+    text-align: center;
+    font-size: clamp(2.2rem, 11vw, 4.2rem);
+    font-weight: normal;
+    letter-spacing: 3px;
+    text-shadow:
+        0 0 10px #fff3c4,
+        0 0 28px #e8b92f,
+        0 3px 16px rgba(0,0,0,0.6);
+    opacity: 0;
+}
+
+.newyear-opening.celebrate .ny-title {
+    animation: nyTitle 1.2s ease-out both;
+}
+
+@keyframes nyTwinkle {
+    from { opacity: 0.15; }
+    to { opacity: 0.95; }
+}
+
+@keyframes nyCountPop {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+    25% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    75% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+}
+
+@keyframes nyTitle {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+    40% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 /* ==========================================================
@@ -1412,6 +1767,34 @@ button {
     <div class="magic-door right"></div>
 </div>
 
+<!-- Navidad 2026: capa de la apertura del regalo -->
+<div id="xmasOpening" class="opening-overlay xmas-opening" aria-hidden="true">
+    <div class="xmas-gift">
+        <div class="xmas-panel tl"></div>
+        <div class="xmas-panel tr"></div>
+        <div class="xmas-panel bl"></div>
+        <div class="xmas-panel br"></div>
+        <div class="xmas-bow">
+            <span class="tail-l"></span>
+            <span class="tail-r"></span>
+            <span class="loop-l"></span>
+            <span class="loop-r"></span>
+            <span class="knot"></span>
+        </div>
+    </div>
+    <div id="xmasSnow" class="xmas-snow"></div>
+    <div class="xmas-tag xmas-tag-pre">Hay un regalo para vos...</div>
+    <div class="xmas-tag xmas-tag-main">🎄 Feliz Navidad 🎄</div>
+</div>
+
+<!-- Feliz 2027: capa de la apertura con fuegos artificiales -->
+<div id="newyearOpening" class="opening-overlay newyear-opening" aria-hidden="true">
+    <div id="nyStars" class="ny-stars"></div>
+    <canvas id="fireworksCanvas"></canvas>
+    <div id="nyCount" class="ny-count"></div>
+    <div class="ny-title">FELIZ 2027</div>
+</div>
+
 <script>
 (() => {
     "use strict";
@@ -1454,7 +1837,7 @@ button {
             date: "25/12/26",
             theme: "navidad",
             music: null,
-            onEnter: playAlohomora,
+            onEnter: playXmasOpening,
             unlock: { at: 1798167601, code: "NAVI26" }
         },
         {
@@ -1464,7 +1847,7 @@ button {
             date: "01/01/27",
             theme: "fin-de-anio",
             music: null,
-            onEnter: playAlohomora,
+            onEnter: playNewYearOpening,
             unlock: { at: 1798772401, code: "FELIZ7" }
         }
     ];
@@ -1593,6 +1976,7 @@ button {
         if (!section) return;
 
         stopAllMusic();
+        cancelOpenings();
 
         showOnly(screens[id]);
         currentId = id;
@@ -1609,6 +1993,7 @@ button {
         isTransitioning = true;
 
         stopAllMusic();
+        cancelOpenings();
 
         const leaving = currentScreen;
 
@@ -1995,6 +2380,274 @@ button {
             });
 
         }, DOORS_OPEN_DELAY_MS + doorDurationMs);
+    }
+
+    /* ==========================================================
+       APERTURAS DE NAVIDAD 2026 Y FELIZ 2027
+       ========================================================== */
+
+    const xmasOpening = document.getElementById("xmasOpening");
+    const xmasSnow = document.getElementById("xmasSnow");
+    const newyearOpening = document.getElementById("newyearOpening");
+    const fireworksCanvas = document.getElementById("fireworksCanvas");
+    const nyCount = document.getElementById("nyCount");
+    const nyStars = document.getElementById("nyStars");
+
+    const XMAS_OPEN_DELAY_MS = 3700;
+    const XMAS_CLEAR_MS = 2150;
+
+    const NY_COUNT_STEPS = [
+        { n: 3, t: 450 },
+        { n: 2, t: 1150 },
+        { n: 1, t: 1850 }
+    ];
+    const NY_CELEBRATE_MS = 2550;
+    const NY_BURSTS = [
+        { x: 0.5, y: 0.3, t: 2550 },
+        { x: 0.2, y: 0.38, t: 2900 },
+        { x: 0.8, y: 0.34, t: 3250 },
+        { x: 0.5, y: 0.24, t: 3700 },
+        { x: 0.85, y: 0.6, t: 4100 },
+        { x: 0.15, y: 0.62, t: 4300 }
+    ];
+    const NY_FADE_START_MS = 4900;
+    const NY_FADE_MS = 900;
+
+    let openingToken = 0;
+    let fireworksRaf = null;
+
+    function later(token, fn, ms) {
+        setTimeout(() => {
+            if (token === openingToken) fn();
+        }, ms);
+    }
+
+    function resetOverlay(el) {
+        el.classList.remove("active", "opening", "celebrate");
+        el.setAttribute("aria-hidden", "true");
+        el.style.transition = "";
+        el.style.opacity = "";
+        el.style.animation = "";
+    }
+
+    function stopFireworks() {
+
+        if (fireworksRaf) {
+            cancelAnimationFrame(fireworksRaf);
+            fireworksRaf = null;
+        }
+
+        const ctx = fireworksCanvas.getContext("2d");
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+    }
+
+    function cancelOpenings() {
+        openingToken++;
+        stopFireworks();
+        resetOverlay(xmasOpening);
+        resetOverlay(newyearOpening);
+    }
+
+    function buildSnow() {
+
+        if (xmasSnow.childElementCount) return;
+
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < 36; i++) {
+
+            const flake = document.createElement("span");
+
+            flake.className = "xmas-flake";
+            flake.textContent = "❄";
+
+            flake.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+            flake.style.setProperty("--s", (10 + Math.random() * 16).toFixed(0) + "px");
+            flake.style.setProperty("--d", (4 + Math.random() * 4).toFixed(1) + "s");
+            flake.style.setProperty("--delay", (-Math.random() * 6).toFixed(1) + "s");
+            flake.style.setProperty("--drift", (Math.random() * 60 - 30).toFixed(0) + "px");
+
+            fragment.appendChild(flake);
+        }
+
+        xmasSnow.appendChild(fragment);
+    }
+
+    function playXmasOpening() {
+
+        if (prefersReducedMotion()) return;
+
+        cancelOpenings();
+
+        const token = openingToken;
+
+        buildSnow();
+
+        xmasOpening.classList.add("active");
+        xmasOpening.setAttribute("aria-hidden", "false");
+
+        later(token, () => {
+            xmasOpening.classList.add("opening");
+        }, XMAS_OPEN_DELAY_MS);
+
+        later(token, () => {
+            resetOverlay(xmasOpening);
+        }, XMAS_OPEN_DELAY_MS + XMAS_CLEAR_MS);
+    }
+
+    function buildStars() {
+
+        if (nyStars.childElementCount) return;
+
+        const fragment = document.createDocumentFragment();
+
+        for (let i = 0; i < 70; i++) {
+
+            const star = document.createElement("span");
+
+            star.className = "ny-star";
+
+            star.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+            star.style.setProperty("--y", (Math.random() * 100).toFixed(1) + "%");
+            star.style.setProperty("--s", (1 + Math.random() * 2.2).toFixed(1) + "px");
+            star.style.setProperty("--d", (1.2 + Math.random() * 2.2).toFixed(1) + "s");
+            star.style.setProperty("--delay", (-Math.random() * 3).toFixed(1) + "s");
+
+            fragment.appendChild(star);
+        }
+
+        nyStars.appendChild(fragment);
+    }
+
+    function showCount(n) {
+        nyCount.textContent = n;
+        nyCount.classList.remove("pop");
+        void nyCount.offsetWidth;
+        nyCount.classList.add("pop");
+    }
+
+    function startFireworks(token) {
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+
+        fireworksCanvas.width = w * dpr;
+        fireworksCanvas.height = h * dpr;
+
+        const ctx = fireworksCanvas.getContext("2d");
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const particles = [];
+        const colors = ["#ffd86b", "#fff3c4", "#ff8fb1", "#8fd3ff", "#c9a7ff", "#ffffff"];
+        const scale = Math.min(w, h) / 420;
+
+        function burst(x, y) {
+
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const count = 70;
+
+            for (let i = 0; i < count; i++) {
+
+                const angle = (Math.PI * 2 * i) / count + Math.random() * 0.1;
+                const speed = (1.2 + Math.random() * 3.2) * scale;
+
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    life: 0,
+                    max: 60 + Math.random() * 40,
+                    color,
+                    size: 1.6 + Math.random() * 1.4
+                });
+            }
+        }
+
+        NY_BURSTS.forEach(b => {
+            later(token, () => burst(b.x * w, b.y * h), Math.max(0, b.t - NY_CELEBRATE_MS));
+        });
+
+        function frame() {
+
+            if (token !== openingToken) return;
+
+            ctx.globalCompositeOperation = "destination-out";
+            ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.globalCompositeOperation = "lighter";
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+
+                const p = particles[i];
+
+                p.life++;
+                p.vx *= 0.985;
+                p.vy = p.vy * 0.985 + 0.04 * scale;
+                p.x += p.vx;
+                p.y += p.vy;
+
+                const alpha = 1 - p.life / p.max;
+
+                if (alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.globalAlpha = 1;
+
+            fireworksRaf = requestAnimationFrame(frame);
+        }
+
+        frame();
+    }
+
+    function playNewYearOpening() {
+
+        if (prefersReducedMotion()) return;
+
+        cancelOpenings();
+
+        const token = openingToken;
+
+        nyCount.classList.remove("pop");
+
+        buildStars();
+
+        newyearOpening.classList.add("active");
+        newyearOpening.setAttribute("aria-hidden", "false");
+
+        NY_COUNT_STEPS.forEach(step => {
+            later(token, () => showCount(step.n), step.t);
+        });
+
+        later(token, () => {
+            newyearOpening.classList.add("celebrate");
+            startFireworks(token);
+        }, NY_CELEBRATE_MS);
+
+        later(token, () => {
+
+            fadeOutOverlay(newyearOpening, NY_FADE_MS).then(() => {
+
+                if (token !== openingToken) return;
+
+                stopFireworks();
+                resetOverlay(newyearOpening);
+            });
+
+        }, NY_FADE_START_MS);
     }
 
     /* ==========================================================
