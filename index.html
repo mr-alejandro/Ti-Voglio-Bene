@@ -72,6 +72,8 @@ button {
    ========================================================== */
 
 .menu-screen {
+    position: relative;
+    overflow: hidden;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -105,6 +107,7 @@ button {
     letter-spacing: 1px;
     text-align: center;
     margin-bottom: 8px;
+    transition: color 3s ease, text-shadow 3s ease;
 }
 
 .menu-subtitle {
@@ -112,6 +115,7 @@ button {
     color: #cbbdb2;
     margin-bottom: 35px;
     text-align: center;
+    transition: color 3s ease;
 }
 
 .sections {
@@ -140,12 +144,14 @@ button {
     display: block;
     font-size: 1.25rem;
     margin-bottom: 7px;
+    transition: color 3s ease;
 }
 
 .section-date {
     display: block;
     font-size: 0.85rem;
     color: #b9aaa0;
+    transition: color 3s ease;
 }
 
 .music-indicator {
@@ -154,6 +160,113 @@ button {
     top: 50%;
     transform: translateY(-50%);
     font-size: 1.25rem;
+}
+
+.locked {
+    opacity: 0.65;
+}
+
+.countdown {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.72rem;
+    color: #a9998d;
+    transition: color 3s ease;
+}
+
+.countdown:empty {
+    display: none;
+}
+
+/* ----- Menú: fondo que cambia mientras un apartado pide código ----- */
+
+.menu-glow {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.menu-glow.glow-animate {
+    transition: opacity 3s ease;
+}
+
+.menu-glow.glow-visible {
+    opacity: 1;
+}
+
+.menu-title,
+.menu-subtitle,
+.sections {
+    position: relative;
+    z-index: 1;
+}
+
+.menu-screen[data-glow] .menu-title {
+    color: var(--glow-title);
+    text-shadow: 0 2px 12px rgba(0,0,0,0.35);
+}
+
+.menu-screen[data-glow] .menu-subtitle {
+    color: var(--glow-subtitle);
+}
+
+.menu-screen[data-glow] .section-name {
+    color: var(--glow-name);
+}
+
+.menu-screen[data-glow] .section-date,
+.menu-screen[data-glow] .countdown {
+    color: var(--glow-date);
+}
+
+.menu-screen[data-glow] .section-button {
+    background: var(--glow-card);
+    border-color: var(--glow-card-border);
+    transition: transform 0.35s var(--ease-spring), background 3s ease, border-color 3s ease;
+}
+
+.menu-screen[data-glow] .section-button:hover {
+    background: var(--glow-card-hover);
+}
+
+.menu-screen[data-glow="navidad"] {
+    --glow-title: #fff4e6;
+    --glow-subtitle: #f0d9c4;
+    --glow-name: #ffffff;
+    --glow-date: #f0cf9a;
+    --glow-card: rgba(255,255,255,0.10);
+    --glow-card-border: rgba(255,215,140,0.35);
+    --glow-card-hover: rgba(255,255,255,0.17);
+}
+
+.menu-screen[data-glow="navidad"] .menu-glow {
+    background:
+        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(214,60,70,0.55), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(40,140,85,0.5), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 15% 78%, rgba(40,140,85,0.45), transparent 70%),
+        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(214,60,70,0.5), transparent 70%),
+        linear-gradient(145deg, #2a0b10, #5c1620 50%, #0f2b1c);
+}
+
+.menu-screen[data-glow="fin-de-anio"] {
+    --glow-title: #fff6dc;
+    --glow-subtitle: #d9d3f0;
+    --glow-name: #ffffff;
+    --glow-date: #e6c875;
+    --glow-card: rgba(255,255,255,0.08);
+    --glow-card-border: rgba(240,205,120,0.35);
+    --glow-card-hover: rgba(255,255,255,0.15);
+}
+
+.menu-screen[data-glow="fin-de-anio"] .menu-glow {
+    background:
+        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(240,200,90,0.35), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(120,110,230,0.35), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 15% 78%, rgba(120,110,230,0.3), transparent 70%),
+        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(240,200,90,0.3), transparent 70%),
+        linear-gradient(145deg, #080b1f, #1b2255 50%, #0b1030);
 }
 
 /* ==========================================================
@@ -368,6 +481,103 @@ button {
     padding: 11px 19px;
     background: var(--panel-bg-strong);
     font-size: 0.9rem;
+}
+
+/* ==========================================================
+   PANTALLA DE CÓDIGO (compartida por los apartados con desbloqueo)
+   ========================================================== */
+
+.code-screen {
+    --code-bg: linear-gradient(145deg, #252014, #4b401d);
+    --code-accent: #d8bd38;
+    --code-accent-text: #28230f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 25px;
+    text-align: center;
+    background: var(--code-bg);
+}
+
+.code-screen[data-theme="navidad"] {
+    --code-bg:
+        radial-gradient(circle at 20% 20%, rgba(214,60,70,0.4), transparent 38%),
+        radial-gradient(circle at 80% 80%, rgba(40,140,85,0.35), transparent 38%),
+        linear-gradient(145deg, #2a0b10, #4a1219 50%, #0f2b1c);
+    --code-accent: #e3bf63;
+    --code-accent-text: #2b1a05;
+}
+
+.code-screen[data-theme="fin-de-anio"] {
+    --code-bg:
+        radial-gradient(circle at 20% 20%, rgba(240,200,90,0.28), transparent 38%),
+        radial-gradient(circle at 80% 80%, rgba(120,110,230,0.3), transparent 38%),
+        linear-gradient(145deg, #080b1f, #1b2255 55%, #0b1030);
+    --code-accent: #e6c875;
+    --code-accent-text: #1c1a0a;
+}
+
+.code-symbol {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.code-title {
+    font-size: 2rem;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.code-description {
+    color: #d7d0bc;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    max-width: 350px;
+    margin-bottom: 25px;
+}
+
+.code-input {
+    width: 190px;
+    padding: 14px 15px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+    outline: none;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    text-align: center;
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.code-input::placeholder {
+    color: #bdb6a5;
+    letter-spacing: 1px;
+    text-transform: none;
+}
+
+.code-error {
+    min-height: 22px;
+    margin-top: 10px;
+    color: #e8aaa0;
+    font-size: 0.85rem;
+}
+
+.code-button {
+    margin-top: 12px;
+    border: none;
+    border-radius: 25px;
+    padding: 11px 25px;
+    background: var(--code-accent);
+    color: var(--code-accent-text);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.code-button:active {
+    transform: scale(0.95);
 }
 
 /* ==========================================================
@@ -750,6 +960,48 @@ button {
 }
 
 /* ==========================================================
+   APARTADO: NAVIDAD 2026
+   ========================================================== */
+
+.navidad-message {
+    background:
+        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(255,214,140,0.45), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(214,60,70,0.55), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(40,140,85,0.5), transparent 70%),
+        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(255,214,140,0.35), transparent 70%),
+        linear-gradient(145deg, #3b0f14, #7d1a24 50%, #12402b);
+}
+
+.navidad-message::before {
+    background: rgba(255,214,140,0.28);
+}
+
+.navidad-message::after {
+    background: rgba(255,255,255,0.16);
+}
+
+/* ==========================================================
+   APARTADO: FELIZ 2027
+   ========================================================== */
+
+.anio-message {
+    background:
+        radial-gradient(ellipse 75% 38% at 15% 10%, rgba(240,200,90,0.4), transparent 70%),
+        radial-gradient(ellipse 70% 35% at 88% 22%, rgba(120,110,230,0.45), transparent 70%),
+        radial-gradient(ellipse 80% 40% at 15% 75%, rgba(120,110,230,0.4), transparent 70%),
+        radial-gradient(ellipse 75% 40% at 90% 90%, rgba(240,200,90,0.3), transparent 70%),
+        linear-gradient(145deg, #080b1f, #1b2255 50%, #0b1030);
+}
+
+.anio-message::before {
+    background: rgba(240,200,90,0.26);
+}
+
+.anio-message::after {
+    background: rgba(160,150,255,0.2);
+}
+
+/* ==========================================================
    CELULAR Y MOVIMIENTO REDUCIDO (aplica a todo)
    ========================================================== */
 
@@ -853,6 +1105,19 @@ button {
         animation: none;
     }
 
+    .menu-glow.glow-animate {
+        transition: none;
+    }
+
+    .menu-title,
+    .menu-subtitle,
+    .section-name,
+    .section-date,
+    .countdown,
+    .menu-screen[data-glow] .section-button {
+        transition: none;
+    }
+
     .magic-unlock,
     .magic-unlock .magic-title,
     .magic-unlock .magic-flash,
@@ -891,9 +1156,45 @@ button {
      ========================================================== -->
 
 <div id="menuScreen" class="screen menu-screen">
+    <div class="menu-glow" aria-hidden="true"></div>
     <h1 class="menu-title">Ti Voglio Bene</h1>
     <p class="menu-subtitle">Selecciona un apartado</p>
     <div id="sectionsList" class="sections"></div>
+</div>
+
+<!-- ==========================================================
+     PANTALLA DE CÓDIGO (compartida por los apartados con desbloqueo)
+     ========================================================== -->
+
+<div id="codeScreen" class="screen content-screen code-screen hidden">
+
+    <button class="back-button glass" data-back>← Volver</button>
+
+    <div id="codeSymbol" class="code-symbol"></div>
+
+    <h1 id="codeTitle" class="code-title"></h1>
+
+    <p class="code-description">
+        Este apartado tiene una pequeña sorpresa.<br>
+        Introduce el código para continuar.
+    </p>
+
+    <input
+        id="codeInput"
+        class="code-input"
+        type="text"
+        inputmode="text"
+        placeholder="Código"
+        autocapitalize="characters"
+        autocomplete="off"
+        autocorrect="off"
+        spellcheck="false"
+    >
+
+    <div id="codeError" class="code-error"></div>
+
+    <button class="code-button" data-check-code>Continuar</button>
+
 </div>
 
 <!-- ==========================================================
@@ -1045,6 +1346,62 @@ button {
 
 </div>
 
+<!-- ==========================================================
+     APARTADO: NAVIDAD 2026
+     ========================================================== -->
+
+<div id="screen-navidad-2026" class="screen content-screen navidad-message hidden">
+
+    <button class="back-button glass" data-back>← Volver</button>
+
+    <div class="content-inner">
+
+        <div class="symbol">🎄</div>
+
+        <h1 class="content-title">Navidad 2026</h1>
+
+        <div class="text-box">
+
+            <p>Acá va el mensaje de Navidad.</p>
+
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button class="control-button glass" data-toggle-music>🎵 Música</button>
+    </div>
+
+</div>
+
+<!-- ==========================================================
+     APARTADO: FELIZ 2027
+     ========================================================== -->
+
+<div id="screen-feliz-2027" class="screen content-screen anio-message hidden">
+
+    <button class="back-button glass" data-back>← Volver</button>
+
+    <div class="content-inner">
+
+        <div class="symbol">🎆</div>
+
+        <h1 class="content-title">Feliz 2027</h1>
+
+        <div class="text-box">
+
+            <p>Acá va el mensaje de fin de año.</p>
+
+        </div>
+
+    </div>
+
+    <div class="controls">
+        <button class="control-button glass" data-toggle-music>🎵 Música</button>
+    </div>
+
+</div>
+
 <!-- Flores Amarillas: capa de la animación Alohomora -->
 <div id="magicUnlock" class="magic-unlock" aria-hidden="true">
     <div class="magic-flash"></div>
@@ -1061,26 +1418,72 @@ button {
 
     /* ==========================================================
        LISTA DE APARTADOS
-       Para sumar uno nuevo: agregá una línea acá y un bloque de HTML
+       Para sumar uno nuevo: agregá un bloque acá y un bloque de HTML
        con id "screen-" + id (copiá uno de los existentes).
-       Opcional: onEnter = función especial que corre al entrar.
+
+       Opcionales:
+         music    -> ruta del mp3 (sin música, el botón no aparece)
+         onEnter  -> función especial que corre al entrar
+         theme    -> colores del menú y de la pantalla de código
+         unlock   -> { at: timestamp en segundos, code: "CODIGO" }
+                     antes de "at": bloqueado con cuenta regresiva
+                     ese día: pide código (y el fondo del menú cambia)
+                     desde el día siguiente: abre directo
        ========================================================== */
 
     const SECTIONS = [
         {
             id: "primer-mensaje",
-            name: "♡ Primer Mensaje",
+            icon: "♡",
+            title: "Primer Mensaje",
             date: "30/08/26",
             music: "./musica/OjitosLindos.mp3"
         },
         {
             id: "flores-amarillas",
-            name: "🌻 Flores Amarillas",
+            icon: "🌻",
+            title: "Flores Amarillas",
             date: "21/09/26",
             music: "./musica/FloresAmarillas.mp3",
             onEnter: playAlohomora
+        },
+        {
+            id: "navidad-2026",
+            icon: "🎄",
+            title: "Navidad 2026",
+            date: "25/12/26",
+            theme: "navidad",
+            music: null,
+            onEnter: playAlohomora,
+            unlock: { at: 1798167601, code: "NAVI26" }
+        },
+        {
+            id: "feliz-2027",
+            icon: "🎆",
+            title: "Feliz 2027",
+            date: "01/01/27",
+            theme: "fin-de-anio",
+            music: null,
+            onEnter: playAlohomora,
+            unlock: { at: 1798772401, code: "FELIZ7" }
         }
     ];
+
+    SECTIONS.forEach(section => {
+
+        if (!section.unlock) return;
+
+        const start = new Date(section.unlock.at * 1000);
+
+        section._at = section.unlock.at * 1000;
+
+        section._dayEnd = new Date(
+            start.getFullYear(),
+            start.getMonth(),
+            start.getDate() + 1,
+            0, 0, 0, 0
+        ).getTime();
+    });
 
     /* ==========================================================
        NAVEGACIÓN ENTRE PANTALLAS
@@ -1090,30 +1493,56 @@ button {
 
     const menuScreen = document.getElementById("menuScreen");
     const sectionsList = document.getElementById("sectionsList");
+    const menuGlow = menuScreen.querySelector(".menu-glow");
+
+    const codeScreen = document.getElementById("codeScreen");
+    const codeSymbol = document.getElementById("codeSymbol");
+    const codeTitle = document.getElementById("codeTitle");
+    const codeInput = document.getElementById("codeInput");
+    const codeError = document.getElementById("codeError");
 
     const screens = {};
     const music = {};
 
     SECTIONS.forEach(section => {
-        screens[section.id] = document.getElementById("screen-" + section.id);
 
-        const audio = new Audio(section.music);
-        audio.preload = "none";
-        music[section.id] = audio;
+        const screen = document.getElementById("screen-" + section.id);
+
+        screens[section.id] = screen;
+
+        if (section.music) {
+
+            const audio = new Audio(section.music);
+            audio.preload = "none";
+            music[section.id] = audio;
+
+        } else {
+
+            const btn = screen.querySelector("[data-toggle-music]");
+
+            if (btn) {
+                const bar = btn.parentElement;
+                btn.remove();
+                if (!bar.children.length) bar.remove();
+            }
+        }
     });
 
-    const allScreens = [menuScreen, ...Object.values(screens)];
+    const allScreens = [menuScreen, codeScreen, ...Object.values(screens)];
 
     let currentScreen = menuScreen;
     let currentId = null;
+    let pendingSection = null;
     let isTransitioning = false;
+    let tickerId = null;
 
     function buildMenu() {
         sectionsList.innerHTML = SECTIONS.map(section => `
             <button class="section-button glass" data-open="${section.id}">
-                <span class="section-name">${section.name}</span>
+                <span class="section-name">${section.icon} ${section.title}</span>
                 <span class="section-date">${section.date}</span>
-                <span class="music-indicator">🎵</span>
+                ${section.unlock ? '<span class="countdown"></span>' : ""}
+                ${section.music ? '<span class="music-indicator">🎵</span>' : ""}
             </button>
         `).join("");
     }
@@ -1131,10 +1560,35 @@ button {
         currentScreen = screen;
     }
 
-    function openSection(id) {
+    function findSection(id) {
+        return SECTIONS.find(s => s.id === id);
+    }
+
+    function handleSectionClick(id) {
+
         if (isTransitioning) return;
 
-        const section = SECTIONS.find(s => s.id === id);
+        const section = findSection(id);
+
+        if (!section) return;
+
+        const state = getUnlockState(section, Date.now());
+
+        if (state === "locked") return;
+
+        if (state === "code") {
+            openCodeScreen(section);
+            return;
+        }
+
+        openSection(id);
+    }
+
+    function openSection(id) {
+
+        if (isTransitioning) return;
+
+        const section = findSection(id);
 
         if (!section) return;
 
@@ -1149,6 +1603,7 @@ button {
     }
 
     function goToMenu() {
+
         if (isTransitioning || currentScreen === menuScreen) return;
 
         isTransitioning = true;
@@ -1173,9 +1628,145 @@ button {
 
             currentScreen = menuScreen;
             currentId = null;
+            pendingSection = null;
             isTransitioning = false;
 
+            refreshMenu();
+
         }, CLOSE_ANIM_MS);
+    }
+
+    /* ==========================================================
+       DESBLOQUEO: ESTADO, CUENTA REGRESIVA, FONDO DEL MENÚ Y CÓDIGO
+       ========================================================== */
+
+    function getUnlockState(section, now) {
+
+        if (!section.unlock) return "open";
+
+        if (now < section._at) return "locked";
+
+        if (now < section._dayEnd) return "code";
+
+        return "open";
+    }
+
+    function getCountdownText(diff) {
+
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+
+        if (days > 0) return `Disponible en ${days}d ${hours}h ${minutes}m`;
+        if (hours > 0) return `Disponible en ${hours}h ${minutes}m ${seconds}s`;
+        if (minutes > 0) return `Disponible en ${minutes}m ${seconds}s`;
+
+        return `Disponible en ${seconds}s`;
+    }
+
+    function applyMenuGlow(theme) {
+
+        if (theme) {
+
+            if (menuScreen.dataset.glow !== theme) {
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        menuScreen.dataset.glow = theme;
+                        menuGlow.classList.add("glow-animate", "glow-visible");
+                    });
+                });
+            }
+
+        } else if (menuScreen.dataset.glow) {
+
+            delete menuScreen.dataset.glow;
+            menuGlow.classList.remove("glow-animate", "glow-visible");
+        }
+    }
+
+    function refreshMenu() {
+
+        const now = Date.now();
+
+        let pending = false;
+        let glowTheme = null;
+
+        SECTIONS.forEach(section => {
+
+            if (!section.unlock) return;
+
+            const state = getUnlockState(section, now);
+            const button = sectionsList.querySelector(`[data-open="${section.id}"]`);
+            const note = button.querySelector(".countdown");
+
+            button.classList.toggle("locked", state === "locked");
+
+            if (state === "locked") {
+                note.textContent = getCountdownText(section._at - now);
+            } else if (state === "code") {
+                note.textContent = "🔐 Requiere código";
+            } else {
+                note.textContent = "";
+            }
+
+            if (state !== "open") pending = true;
+
+            if (state === "code" && !glowTheme) glowTheme = section.theme;
+        });
+
+        applyMenuGlow(glowTheme);
+
+        if (pending && !tickerId) {
+            tickerId = setInterval(refreshMenu, 1000);
+        }
+
+        if (!pending && tickerId) {
+            clearInterval(tickerId);
+            tickerId = null;
+        }
+    }
+
+    function openCodeScreen(section) {
+
+        pendingSection = section;
+
+        codeSymbol.textContent = section.icon;
+        codeTitle.textContent = section.title;
+        codeScreen.dataset.theme = section.theme || "";
+
+        codeInput.maxLength = section.unlock.code.length;
+        codeInput.value = "";
+        codeError.textContent = "";
+
+        showOnly(codeScreen);
+
+        setTimeout(() => {
+            codeInput.focus();
+        }, 450);
+    }
+
+    function checkCode() {
+
+        if (!pendingSection) return;
+
+        const value = codeInput.value.trim().toUpperCase();
+
+        if (value === pendingSection.unlock.code.toUpperCase()) {
+
+            codeError.textContent = "";
+
+            openSection(pendingSection.id);
+
+            pendingSection = null;
+
+        } else {
+
+            codeError.textContent = "Código incorrecto.";
+
+            codeInput.value = "";
+        }
     }
 
     /* ==========================================================
@@ -1245,6 +1836,8 @@ button {
 
         const audio = music[id];
 
+        if (!audio) return;
+
         audio.currentTime = 0;
         audio.volume = 0;
 
@@ -1261,6 +1854,8 @@ button {
     function toggleMusic(id) {
 
         const audio = music[id];
+
+        if (!audio) return;
 
         if (audio.paused) {
 
@@ -1284,6 +1879,9 @@ button {
     function stopAllMusic() {
 
         SECTIONS.forEach(section => {
+
+            if (!music[section.id]) return;
+
             fadeOutAudio(music[section.id]);
             setMusicLabel(section.id, false);
         });
@@ -1313,7 +1911,7 @@ button {
     }
 
     /* ==========================================================
-       APARTADO: FLORES AMARILLAS (animación Alohomora al entrar)
+       ANIMACIÓN ALOHOMORA (al entrar a los apartados que la usan)
        ========================================================== */
 
     const DOORS_OPEN_DELAY_MS = 3700;
@@ -1406,14 +2004,14 @@ button {
     document.addEventListener("click", event => {
 
         const target = event.target.closest(
-            "[data-open], [data-back], [data-toggle-music], [data-toggle-translation]"
+            "[data-open], [data-back], [data-toggle-music], [data-toggle-translation], [data-check-code]"
         );
 
         if (!target) return;
 
         if (target.dataset.open) {
 
-            openSection(target.dataset.open);
+            handleSectionClick(target.dataset.open);
 
         } else if (target.hasAttribute("data-back")) {
 
@@ -1427,11 +2025,36 @@ button {
 
             toggleTranslations();
 
+        } else if (target.hasAttribute("data-check-code")) {
+
+            checkCode();
+
+        }
+
+    });
+
+    codeInput.addEventListener("input", () => {
+
+        const cursorPos = codeInput.selectionStart;
+        const upper = codeInput.value.toUpperCase();
+
+        if (upper !== codeInput.value) {
+            codeInput.value = upper;
+            codeInput.setSelectionRange(cursorPos, cursorPos);
+        }
+
+    });
+
+    codeInput.addEventListener("keydown", event => {
+
+        if (event.key === "Enter") {
+            checkCode();
         }
 
     });
 
     buildMenu();
+    refreshMenu();
 
 })();
 </script>
