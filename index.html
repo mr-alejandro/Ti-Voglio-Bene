@@ -538,7 +538,7 @@ button {
 }
 
 .code-input {
-    width: 190px;
+    width: min(86vw, 270px);
     padding: 14px 15px;
     border: 1px solid rgba(255,255,255,0.25);
     border-radius: 12px;
@@ -1242,7 +1242,7 @@ button {
 }
 
 /* ==========================================================
-   APARTADO: FELIZ 2027
+   APARTADO: FELIZ AÑO NUEVO 2027
    ========================================================== */
 
 .anio-message {
@@ -1262,7 +1262,7 @@ button {
     background: rgba(160,150,255,0.2);
 }
 
-/* ----- Feliz 2027: apertura con cuenta regresiva y fuegos artificiales ----- */
+/* ----- Feliz Año Nuevo 2027: apertura con cuenta regresiva y fuegos artificiales ----- */
 
 .newyear-opening {
     background:
@@ -1324,7 +1324,7 @@ button {
     transform: translate(-50%, -50%);
     color: #fff3c4;
     text-align: center;
-    font-size: clamp(2.2rem, 11vw, 4.2rem);
+    font-size: clamp(1.4rem, 7vw, 2.6rem);
     font-weight: normal;
     letter-spacing: 3px;
     text-shadow:
@@ -1332,6 +1332,18 @@ button {
         0 0 28px #e8b92f,
         0 3px 16px rgba(0,0,0,0.6);
     opacity: 0;
+}
+
+.ny-title-top,
+.ny-title-year {
+    display: block;
+}
+
+.ny-title-year {
+    margin-top: 4px;
+    font-size: clamp(3.4rem, 19vw, 6.2rem);
+    letter-spacing: 6px;
+    line-height: 1.05;
 }
 
 .newyear-opening.celebrate .ny-title {
@@ -1530,7 +1542,7 @@ button {
     <h1 id="codeTitle" class="code-title"></h1>
 
     <p class="code-description">
-        Este apartado tiene una pequeña sorpresa.<br>
+        Este apartado contiene un pequeño mensaje a descubrir.<br>
         Introduce el código para continuar.
     </p>
 
@@ -1730,7 +1742,7 @@ button {
 </div>
 
 <!-- ==========================================================
-     APARTADO: FELIZ 2027
+     APARTADO: FELIZ AÑO NUEVO 2027
      ========================================================== -->
 
 <div id="screen-feliz-2027" class="screen content-screen anio-message hidden">
@@ -1741,7 +1753,7 @@ button {
 
         <div class="symbol">🎆</div>
 
-        <h1 class="content-title">Feliz 2027</h1>
+        <h1 class="content-title">Feliz Año Nuevo 2027</h1>
 
         <div class="text-box">
 
@@ -1783,16 +1795,16 @@ button {
         </div>
     </div>
     <div id="xmasSnow" class="xmas-snow"></div>
-    <div class="xmas-tag xmas-tag-pre">Hay un regalo para vos...</div>
+    <div class="xmas-tag xmas-tag-pre">Hay un mensaje para vos...</div>
     <div class="xmas-tag xmas-tag-main">🎄 Feliz Navidad 🎄</div>
 </div>
 
-<!-- Feliz 2027: capa de la apertura con fuegos artificiales -->
+<!-- Feliz Año Nuevo 2027: capa de la apertura con fuegos artificiales -->
 <div id="newyearOpening" class="opening-overlay newyear-opening" aria-hidden="true">
     <div id="nyStars" class="ny-stars"></div>
     <canvas id="fireworksCanvas"></canvas>
     <div id="nyCount" class="ny-count"></div>
-    <div class="ny-title">FELIZ 2027</div>
+    <div class="ny-title"><span class="ny-title-top">FELIZ AÑO NUEVO</span><span class="ny-title-year">2027</span></div>
 </div>
 
 <script>
@@ -1838,17 +1850,17 @@ button {
             theme: "navidad",
             music: null,
             onEnter: playXmasOpening,
-            unlock: { at: 1798167601, code: "NAVI26" }
+            unlock: { at: 1798167601, code: "BELLALUNA" }
         },
         {
             id: "feliz-2027",
             icon: "🎆",
-            title: "Feliz 2027",
+            title: "Feliz Año Nuevo 2027",
             date: "01/01/27",
             theme: "fin-de-anio",
             music: null,
             onEnter: playNewYearOpening,
-            unlock: { at: 1798772401, code: "FELIZ7" }
+            unlock: { at: 1798772401, code: "CHINA1314" }
         }
     ];
 
@@ -2383,7 +2395,7 @@ button {
     }
 
     /* ==========================================================
-       APERTURAS DE NAVIDAD 2026 Y FELIZ 2027
+       APERTURAS DE NAVIDAD 2026 Y FELIZ AÑO NUEVO 2027
        ========================================================== */
 
     const xmasOpening = document.getElementById("xmasOpening");
