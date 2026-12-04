@@ -79,7 +79,7 @@ button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 30px 20px;
+    padding: 64px 20px;
     background:
         radial-gradient(circle at 15% 15%, rgba(120, 82, 55, 0.35), transparent 32%),
         radial-gradient(circle at 85% 80%, rgba(100, 68, 45, 0.28), transparent 35%),
@@ -134,6 +134,7 @@ button {
     border-radius: 20px;
     background: rgba(255,255,255,0.055);
     text-align: left;
+    overflow: hidden;
 }
 
 .section-button:hover {
@@ -157,8 +158,7 @@ button {
 .music-indicator {
     position: absolute;
     right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
+    bottom: 14px;
     font-size: 1.25rem;
 }
 
@@ -1510,6 +1510,88 @@ button {
 .ny-spark.c { width: clamp(50px, 14vw, 76px); height: clamp(50px, 14vw, 76px); top: 22%; left: -6px; opacity: 0.9; }
 .ny-spark.d { width: clamp(46px, 13vw, 70px); height: clamp(46px, 13vw, 70px); bottom: 24%; right: -4px; opacity: 0.9; }
 
+
+/* ----- Menú principal: marco, adorno del título, detalle en los botones y decoración de temporada ----- */
+
+.menu-frame {
+    inset: 8px;
+    border: 1px solid rgba(230,200,117,0.5);
+    border-radius: 16px;
+}
+
+.menu-frame::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed rgba(230,200,117,0.3);
+    border-radius: 12px;
+}
+
+.menu-corner {
+    width: clamp(72px, 20vw, 112px);
+    height: clamp(72px, 20vw, 112px);
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.5));
+}
+
+.menu-corner.tl { top: 6px; left: 6px; }
+.menu-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
+.menu-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+.menu-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+.menu-divider {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 150px;
+    height: 17px;
+    margin: 0 auto 8px;
+}
+
+.section-deco {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    width: 58px;
+    height: 58px;
+    top: -14px;
+    right: -10px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+    transition: filter 0.3s ease;
+}
+
+.section-deco[data-deco="heart"] { width: 60px; height: 60px; top: -10px; right: -6px; }
+.section-deco[data-deco="holly"] { width: 70px; height: 56px; top: -8px; right: -6px; transform: scale(-1, -1); }
+.section-deco[data-deco="spark"] { width: 64px; height: 64px; top: -16px; right: -14px; filter: none; }
+
+.section-button.locked .section-deco {
+    filter: grayscale(1) brightness(0.8);
+}
+
+.section-name,
+.section-date,
+.countdown {
+    position: relative;
+    z-index: 1;
+}
+
+.menu-season {
+    opacity: 0;
+}
+
+.menu-glow.glow-animate ~ .menu-season,
+.menu-glow.glow-animate ~ .menu-orn {
+    transition: opacity 3s ease;
+}
+
+.menu-screen[data-glow="navidad"] .season-navidad,
+.menu-screen[data-glow="fin-de-anio"] .season-anio {
+    opacity: 1;
+}
+
+.menu-screen[data-glow] .menu-orn {
+    opacity: 0;
+}
+
 /* ==========================================================
    CELULAR Y MOVIMIENTO REDUCIDO (aplica a todo)
    ========================================================== */
@@ -1615,6 +1697,11 @@ button {
     }
 
     .menu-glow.glow-animate {
+        transition: none;
+    }
+
+    .menu-glow.glow-animate ~ .menu-season,
+    .menu-glow.glow-animate ~ .menu-orn {
         transition: none;
     }
 
@@ -1735,6 +1822,26 @@ button {
       </g>
     </pattern>
     <pattern id="pConfetti" width="18" height="200" patternUnits="userSpaceOnUse"><rect x="0.5" y="10.1" width="6.5" height="3" rx="0.8" fill="#f2c94c" transform="rotate(3 3.5 11.6)"/><circle cx="11.2" cy="37.5" r="2.3" fill="#ff8fb1"/><path d="M11.7 54.7 L14.7 49.2 L17.7 54.7Z" fill="#8fd3ff" transform="rotate(46 14.7 52.2)"/><rect x="3.9" y="72.6" width="6.5" height="3" rx="0.8" fill="#c9a7ff" transform="rotate(73 6.9 74.1)"/><circle cx="11.6" cy="94.9" r="2.3" fill="#ffffff"/><path d="M3.8 119.3 L6.8 113.8 L9.8 119.3Z" fill="#f6d98a" transform="rotate(167 6.8 116.8)"/><rect x="11.0" y="141.6" width="6.5" height="3" rx="0.8" fill="#f2c94c" transform="rotate(58 14.0 143.1)"/><circle cx="4.2" cy="170.5" r="2.3" fill="#ff8fb1"/><path d="M12.2 189.3 L15.2 183.8 L18.2 189.3Z" fill="#8fd3ff" transform="rotate(97 15.2 186.8)"/></pattern><pattern id="pGlitter" width="420" height="96" patternUnits="userSpaceOnUse"><circle cx="136.0" cy="14.5" r="0.9" fill="#f6d98a" opacity="0.87"/><circle cx="39.5" cy="55.9" r="1.2" fill="#f6d98a" opacity="0.54"/><circle cx="175.6" cy="23.1" r="2.0" fill="#f6d98a" opacity="0.87"/><circle cx="52.0" cy="21.4" r="0.9" fill="#f2c94c" opacity="0.76"/><circle cx="20.8" cy="21.2" r="1.2" fill="#ffffff" opacity="0.69"/><circle cx="227.1" cy="54.8" r="1.2" fill="#f6d98a" opacity="0.76"/><circle cx="268.3" cy="35.8" r="0.9" fill="#f2c94c" opacity="0.53"/><circle cx="86.5" cy="65.3" r="2.0" fill="#ffffff" opacity="0.71"/><circle cx="387.8" cy="34.7" r="1.2" fill="#f6d98a" opacity="0.81"/><circle cx="102.5" cy="55.1" r="2.0" fill="#ffffff" opacity="0.83"/><circle cx="120.9" cy="94.1" r="0.9" fill="#f2c94c" opacity="0.69"/><circle cx="318.0" cy="14.6" r="2.0" fill="#ffffff" opacity="0.52"/><circle cx="280.7" cy="73.4" r="1.6" fill="#ffffff" opacity="0.81"/><circle cx="249.6" cy="55.7" r="2.0" fill="#f6d98a" opacity="0.88"/><circle cx="396.8" cy="45.5" r="0.9" fill="#f6d98a" opacity="0.83"/><circle cx="130.0" cy="55.5" r="2.0" fill="#ffffff" opacity="0.82"/><circle cx="372.6" cy="33.3" r="2.0" fill="#ffffff" opacity="0.58"/><circle cx="49.2" cy="5.7" r="1.6" fill="#f6d98a" opacity="0.83"/><circle cx="167.1" cy="88.0" r="2.0" fill="#f6d98a" opacity="0.57"/><circle cx="168.7" cy="26.7" r="1.2" fill="#ffffff" opacity="0.89"/><circle cx="116.9" cy="39.9" r="1.6" fill="#f2c94c" opacity="0.90"/><circle cx="402.2" cy="14.5" r="1.2" fill="#f6d98a" opacity="0.60"/><circle cx="98.0" cy="46.6" r="1.2" fill="#ffffff" opacity="0.63"/><circle cx="61.2" cy="51.3" r="1.6" fill="#f6d98a" opacity="0.81"/><circle cx="216.5" cy="59.3" r="0.9" fill="#ffffff" opacity="0.90"/><circle cx="327.6" cy="84.0" r="2.0" fill="#ffffff" opacity="0.68"/><circle cx="43.5" cy="60.9" r="0.9" fill="#f6d98a" opacity="0.53"/><circle cx="87.7" cy="15.6" r="1.6" fill="#f2c94c" opacity="0.52"/><circle cx="0.1" cy="14.5" r="0.9" fill="#ffffff" opacity="0.78"/><circle cx="29.5" cy="20.0" r="2.0" fill="#f6d98a" opacity="0.79"/><circle cx="401.3" cy="57.8" r="2.0" fill="#f6d98a" opacity="0.55"/><circle cx="205.0" cy="93.9" r="2.0" fill="#ffffff" opacity="0.64"/><circle cx="60.5" cy="72.0" r="1.6" fill="#ffffff" opacity="0.87"/><circle cx="67.8" cy="2.2" r="1.6" fill="#f6d98a" opacity="0.81"/></pattern>
+<symbol id="dMenuCorner" viewBox="0 0 130 130">
+      <g fill="none" stroke="#e6c875" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 6 H78 C94 6 101 19 93 28 C86 36 74 31 77 22"/>
+        <path d="M6 6 V78 C6 94 19 101 28 93 C36 86 31 74 22 77"/>
+        <path d="M18 18 H58 C70 18 76 28 70 36"/>
+        <path d="M18 18 V58 C18 70 28 76 36 70"/>
+        <path d="M30 30 C46 30 60 44 60 60"/>
+        <circle cx="84" cy="12" r="2" fill="#e6c875" stroke="none"/>
+        <circle cx="12" cy="84" r="2" fill="#e6c875" stroke="none"/>
+      </g>
+      <g transform="translate(44 44) scale(0.6)"><path d="M0 -4 C-8 -14 -22 -2 0 14 C22 -2 8 -14 0 -4Z" fill="#e6c875" stroke="#fff3c4" stroke-width="1.6" stroke-linejoin="round"/></g>
+      <g transform="translate(98 36) scale(0.28)"><path d="M0 -4 C-8 -14 -22 -2 0 14 C22 -2 8 -14 0 -4Z" fill="#e6c875"/></g>
+      <g transform="translate(36 98) scale(0.28)"><path d="M0 -4 C-8 -14 -22 -2 0 14 C22 -2 8 -14 0 -4Z" fill="#e6c875"/></g>
+    </symbol><symbol id="dHeart" viewBox="-32 -32 64 64">
+      <g transform="translate(-4 4) scale(1.15)"><path d="M0 -4 C-8 -14 -22 -2 0 14 C22 -2 8 -14 0 -4Z" fill="url(#gHeart)" stroke="#fff1d6" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <g transform="translate(16 -16) scale(0.55)"><path d="M0 -4 C-8 -14 -22 -2 0 14 C22 -2 8 -14 0 -4Z" fill="url(#gHeart)" stroke="#fff1d6" stroke-width="2.2" stroke-linejoin="round"/></g>
+      <g transform="translate(-20 -18) scale(0.4)"><path d="M0 -4 C-8 -14 -22 -2 0 14 C22 -2 8 -14 0 -4Z" fill="url(#gHeart)" stroke="#fff1d6" stroke-width="2.8" stroke-linejoin="round"/></g>
+      <ellipse cx="-12" cy="-4" rx="3" ry="1.6" fill="#fff" opacity="0.55" transform="rotate(-35 -12 -4)"/>
+    </symbol>
+    <radialGradient id="gHeart" cx="0.35" cy="0.3"><stop offset="0" stop-color="#ff9db0"/><stop offset="1" stop-color="#d94a62"/></radialGradient>
   </defs>
 </svg>
 
@@ -1744,7 +1851,48 @@ button {
 
 <div id="menuScreen" class="screen menu-screen">
     <div class="menu-glow" aria-hidden="true"></div>
+
+    <div class="deco menu-season season-navidad" aria-hidden="true">
+        <svg class="nv-lights l" width="14" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pLights)"/></svg>
+        <svg class="nv-lights r" width="14" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pLights)"/></svg>
+        <svg class="nv-snow" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pSnow)"/></svg>
+        <svg class="nv-holly l" aria-hidden="true"><use href="#dHolly"/></svg>
+        <svg class="nv-holly r" aria-hidden="true"><use href="#dHolly"/></svg>
+        <svg class="nv-garland" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pGarland)"/></svg>
+    </div>
+
+    <div class="deco menu-season season-anio" aria-hidden="true">
+        <svg class="ny-confetti l" width="18" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pConfetti)"/></svg>
+        <svg class="ny-confetti r" width="18" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pConfetti)"/></svg>
+        <svg class="ny-glitter" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pGlitter)"/></svg>
+        <svg class="ny-spark a" aria-hidden="true"><use href="#dSparkle"/></svg>
+        <svg class="ny-spark b" aria-hidden="true"><use href="#dSparkle"/></svg>
+        <svg class="ny-spark c" aria-hidden="true"><use href="#dSparkle"/></svg>
+        <svg class="ny-spark d" aria-hidden="true"><use href="#dSparkle"/></svg>
+    </div>
+
+    <div class="deco menu-orn" aria-hidden="true">
+        <div class="menu-frame"></div>
+        <svg class="menu-corner tl" aria-hidden="true"><use href="#dMenuCorner"/></svg>
+        <svg class="menu-corner tr" aria-hidden="true"><use href="#dMenuCorner"/></svg>
+        <svg class="menu-corner bl" aria-hidden="true"><use href="#dMenuCorner"/></svg>
+        <svg class="menu-corner br" aria-hidden="true"><use href="#dMenuCorner"/></svg>
+    </div>
+
     <h1 class="menu-title">Ti Voglio Bene</h1>
+    <svg class="menu-divider" viewBox="0 0 180 20" aria-hidden="true">
+        <g fill="none" stroke="#e6c875" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+            <path d="M8 10 H68"/>
+            <path d="M112 10 H172"/>
+            <path d="M68 10 C72 4 77 4 79 10"/>
+            <path d="M112 10 C108 4 103 4 101 10"/>
+        </g>
+        <g fill="#e6c875" opacity="0.9">
+            <path d="M4 10 L8 6.5 L12 10 L8 13.5Z"/>
+            <path d="M168 10 L172 6.5 L176 10 L172 13.5Z"/>
+        </g>
+        <g transform="translate(90 9.5) scale(0.82)"><path d="M0 -4 C-8 -14 -22 -2 0 14 C22 -2 8 -14 0 -4Z" fill="#e6c875" stroke="#fff3c4" stroke-width="1" stroke-linejoin="round"/></g>
+    </svg>
     <p class="menu-subtitle">Selecciona un apartado</p>
     <div id="sectionsList" class="sections"></div>
 </div>
@@ -2134,6 +2282,7 @@ button {
          music    -> ruta del mp3 (sin música, el botón no aparece)
          onEnter  -> función especial que corre al entrar
          theme    -> colores del menú y de la pantalla de código
+         decor    -> detalle en el botón del menú: heart, sun, holly o spark
          unlock   -> { at: timestamp en segundos, code: "CODIGO" }
                      antes de "at": bloqueado con cuenta regresiva
                      ese día: pide código (y el fondo del menú cambia)
@@ -2146,6 +2295,7 @@ button {
             icon: "♡",
             title: "Primer Mensaje",
             date: "30/08/26",
+            decor: "heart",
             music: "./musica/OjitosLindos.mp3"
         },
         {
@@ -2153,6 +2303,7 @@ button {
             icon: "🌻",
             title: "Flores Amarillas",
             date: "21/09/26",
+            decor: "sun",
             music: "./musica/FloresAmarillas.mp3",
             onEnter: playAlohomora
         },
@@ -2161,6 +2312,7 @@ button {
             icon: "🎄",
             title: "Navidad 2026",
             date: "25/12/26",
+            decor: "holly",
             theme: "navidad",
             music: "./musica/TheAstronaut.mp3",
             onEnter: playXmasOpening,
@@ -2171,6 +2323,7 @@ button {
             icon: "🎆",
             title: "Feliz Año Nuevo 2027",
             date: "01/01/27",
+            decor: "spark",
             theme: "fin-de-anio",
             music: "./musica/MyUniverse.mp3",
             onEnter: playNewYearOpening,
@@ -2245,9 +2398,17 @@ button {
     let isTransitioning = false;
     let tickerId = null;
 
+    const DECOR_SYMBOLS = {
+        heart: "dHeart",
+        sun: "dSpray",
+        holly: "dHolly",
+        spark: "dSparkle"
+    };
+
     function buildMenu() {
         sectionsList.innerHTML = SECTIONS.map(section => `
             <button class="section-button glass" data-open="${section.id}">
+                ${section.decor ? `<svg class="section-deco" data-deco="${section.decor}" aria-hidden="true"><use href="#${DECOR_SYMBOLS[section.decor]}"/></svg>` : ""}
                 <span class="section-name">${section.icon} ${section.title}</span>
                 <span class="section-date">${section.date}</span>
                 ${section.unlock ? '<span class="countdown"></span>' : ""}
